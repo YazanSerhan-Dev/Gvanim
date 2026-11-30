@@ -1,24 +1,9 @@
-import type { Settlement } from '../domain/settlements'
+import { Link } from 'react-router'
 import { texts } from '../texts'
-import type { FilterReason, MatchResult } from './engine'
+import type { MatchResult } from './engine'
+import { filterReasonKey, filterReasonText } from './filterReasonText'
 
 // The spec asks to show filtered-out settlements separately, each with the reason it was filtered
-function reasonText(reason: FilterReason, settlement: Settlement): string {
-  const t = texts.match
-  switch (reason.kind) {
-    case 'settlementType':
-      return t.reasonSettlementType(texts.settlementTypes[settlement.type])
-    case 'housingType':
-      return t.reasonHousingType
-    case 'threshold':
-      return t.reasonThreshold(texts.domains[reason.domain].name, reason.actual, reason.required)
-  }
-}
-
-function reasonKey(reason: FilterReason): string {
-  return reason.kind === 'threshold' ? `threshold-${reason.domain}` : reason.kind
-}
-
 export default function FilteredOutList({ results }: { results: MatchResult[] }) {
   const t = texts.match
 
@@ -29,13 +14,15 @@ export default function FilteredOutList({ results }: { results: MatchResult[] })
       <ul className="mt-3 space-y-2">
         {results.map(({ settlement, filterReasons }) => (
           <li key={settlement.id} className="rounded-xl border border-slate-200 bg-slate-100 p-4">
-            <p className="font-bold">
-              {settlement.name}
-              <span className="text-sm font-normal text-slate-600"> · {texts.settlementTypes[settlement.type]}</span>
+            <p>
+              <Link to={`/settlements/${settlement.id}`} className="font-bold text-blue-900 underline hover:text-blue-950">
+                {settlement.name}
+              </Link>
+              <span className="text-sm text-slate-600"> · {texts.settlementTypes[settlement.type]}</span>
             </p>
             <ul className="mt-1 list-disc ps-5 text-sm text-slate-700">
               {filterReasons.map((reason) => (
-                <li key={reasonKey(reason)}>{reasonText(reason, settlement)}</li>
+                <li key={filterReasonKey(reason)}>{filterReasonText(reason, settlement)}</li>
               ))}
             </ul>
           </li>

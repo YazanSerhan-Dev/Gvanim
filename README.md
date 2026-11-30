@@ -53,7 +53,7 @@ Planned, as named in the project spec: React-Leaflet (map), Turf.js (hexagon gri
 | `/questionnaire` | `QuestionnairePage` | "The family's colour" questionnaire, domain sliders, must-have thresholds (built: steps 1–3) |
 | `/result` | `FamilyColorPage` | The family's colour fingerprint (built: arcs, leading domains, shares, answers summary) |
 | `/match` | `MatchPage` | Match map + ranked list (built: ranked list with "why here", filtered-out list with reasons; no map yet) |
-| `/settlements/:id` | `SettlementPage` | "Why here" |
+| `/settlements/:id` | `SettlementPage` | "Why here" (built: match score, filter warnings, above-average strengths, score breakdown table, "not found" state) |
 | `/compare` | `ComparePage` | Radar comparison with up to 3 settlements |
 | `/welcome` | `WelcomeRequestPage` | Request WELCOME support (explicit consent) |
 | `/pro` | `ProDashboardPage` | Professional interface and demand dashboard (login) |
@@ -71,7 +71,8 @@ src/
   pages/                one short file per route; the only place that combines features
   profile/              Interface 1, "the family's colour": the questionnaire and the result page
                         (colour fingerprint, domain shares, answers summary)
-  matching/             the match engine (engine.ts, pure calculations + tests) and the results list
+  matching/             the match engine (engine.ts, pure calculations + tests), the results list,
+                        and the "why here" settlement page with its score breakdown table
   store/                app-wide state: the family profile (Context + useReducer), used by every feature
   components/           shared UI: Layout, Header, Footer, Logo, ChoiceChip, DomainChip, DataNotice,
                         DataLoadStatus, PagePlaceholder, usePageTitle
@@ -120,6 +121,8 @@ The questionnaire's current step is in the URL (`/questionnaire?step=2`), so the
 Settlements that pass are ranked by score (equal scores by name). The ranking is always personal (principle "match, not ranking"). **If every weight is equal**, a ranking would only be a general average of all settlements, the "league table" the cluster's principles forbid. So the page shows no ranking and no scores: it asks the family to set priorities, and lists the settlements that pass the filters alphabetically.
 
 The spec's third hard filter, the maximum travel time to work, isn't asked yet: it needs to know where the family works (a question for the interview with the cluster). The app doesn't collect what it can't use.
+
+**The "why here" page** (`/settlements/:id`) shows the family's score for one settlement, a warning with the reasons if it doesn't pass their filters, the above-average strengths, and a table of what the score is made of: for every domain, the family's weight, the settlement's score, the cluster average, and the points it added, with the total. Before the questionnaire, or when every weight is equal, it shows no score, only the settlement's scores next to the cluster average.
 
 The tests (`matching/engine.test.ts`) include the worked example from the cluster's working paper: family A scores settlement A 67.1 and B 70.3, and C (64.1) is filtered out because its education score 62 is below the family's threshold of 65. They also check that a settlement's weakest domain is never a reason.
 

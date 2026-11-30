@@ -192,17 +192,41 @@ export const he = {
       `${domainName}: ${actual}, מתחת לסף החובה שלכם (${required})`,
   },
 
+  settlement: {
+    title: 'פרטי יישוב',
+    pageTitle: (name: string) => `למה ${name}?`,
+    notFoundTitle: 'היישוב לא נמצא',
+    notFound: 'ייתכן שהקישור ישן, או שהיישוב לא נמצא בנתונים הנוכחיים.',
+    backToList: 'חזרה לרשימת היישובים',
+    yourScore: 'ציון ההתאמה שלכם',
+    scoreOutOf: 'מתוך 100',
+    filteredTitle: 'היישוב הזה לא עובר את המסננים שבחרתם:',
+    whyHereTitle: 'למה כאן?',
+    whyHereIntro: (name: string) => `התחומים שחשובים לכם שבהם ${name} מעל הממוצע באשכול:`,
+    strengthItem: (score: number, average: number) => `${score} כאן, לעומת ממוצע של ${average} באשכול`,
+    noStrengths: (name: string) => `אין תחום שחשוב לכם שבו ${name} מעל הממוצע באשכול.`,
+    notStarted: 'ענו על השאלון הקצר כדי לראות את ציון ההתאמה שלכם ליישוב הזה, ולמה הוא מתאים לכם.',
+    startQuestionnaire: 'למילוי השאלון',
+    breakdownTitle: 'ממה מורכב הציון',
+    breakdownIntro:
+      'הציון הוא ממוצע משוקלל: הציון של היישוב בכל תחום כפול המשקל שנתתם לתחום. העמודה האחרונה מראה כמה נקודות כל תחום הוסיף לציון.',
+    breakdownCaption: (name: string) => `פירוט ציון ההתאמה של ${name} לפי תחום`,
+    profileTitle: (name: string) => `הציונים של ${name} לעומת הממוצע באשכול`,
+    profileCaption: (name: string) => `הציונים של ${name} בכל תחום לעומת הממוצע באשכול`,
+    columnDomain: 'תחום',
+    columnWeight: 'המשקל שלכם',
+    columnScore: 'ציון היישוב',
+    columnAverage: 'ממוצע באשכול',
+    columnPoints: 'נקודות בציון',
+    total: 'סה״כ',
+    requestSupport: 'רוצים ליווי אישי במעבר? בקשת ליווי מ-WELCOME',
+  },
+
   placeholder: {
     inProgress: 'בבנייה',
   },
 
   pages: {
-    settlement: {
-      title: 'למה כאן?',
-      description:
-        'פרטי היישוב: ציון ההתאמה, התחומים שחשובים לכם שבהם היישוב מעל הממוצע באשכול, ומקור ותאריך העדכון של הנתונים.',
-      idLabel: 'מזהה יישוב:',
-    },
     compare: {
       title: 'השוואת פרופילים',
       description: 'תרשים רדאר שמשווה את פרופיל ההעדפות של המשפחה לפרופילים של עד שלושה יישובים שנבחרו.',
