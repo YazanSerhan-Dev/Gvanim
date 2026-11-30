@@ -10,13 +10,31 @@ import { allWeightsEqual, weightShares } from '../domain/weights'
 import { useSettlementData } from '../services/useSettlementData'
 import { useProfile } from '../store/ProfileContext'
 import { texts } from '../texts'
-import { matchSettlement, whyHere } from './engine'
+import { filterReasons, matchSettlement, whyHere } from './engine'
 import { filterReasonKey, filterReasonText } from './filterReasonText'
 import ScoreBreakdown from './ScoreBreakdown'
 
 const t = texts.settlement
 
 const primaryButton = 'inline-block rounded-xl bg-blue-700 px-6 py-3 font-bold text-white hover:bg-blue-800'
+
+// Why the settlement fails the family's filters. Filters don't depend on the weights, so this is shown
+// in every state of the page, the same as the filtered-out list on the match page.
+function FilterWarning({ profile, settlement }: { profile: FamilyProfile; settlement: Settlement }) {
+  const reasons = filterReasons(profile, settlement)
+  if (reasons.length === 0) return null
+
+  return (
+    <div className="rounded-xl bg-amber-50 p-4 text-amber-950">
+      <p className="font-bold">{t.filteredTitle}</p>
+      <ul className="mt-1 list-disc ps-5 text-sm">
+        {reasons.map((reason) => (
+          <li key={filterReasonKey(reason)}>{filterReasonText(reason, settlement)}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 // The family's match with one settlement: the score, why it fits, and what the score is made of
 function MatchDetails({ profile, settlement, data }: { profile: FamilyProfile; settlement: Settlement; data: SettlementData }) {
@@ -46,6 +64,7 @@ function MatchDetails({ profile, settlement, data }: { profile: FamilyProfile; s
             </>
           )}
         </div>
+        <FilterWarning profile={profile} settlement={settlement} />
         <ScoreBreakdown settlement={settlement} averages={averages} />
       </>
     )
@@ -56,22 +75,14 @@ function MatchDetails({ profile, settlement, data }: { profile: FamilyProfile; s
 
   return (
     <>
-      <div className="rounded-xl border border-slate-200 bg-white p-5">
-        <p className="text-sm text-slate-600">{t.yourScore}</p>
-        <p className="text-4xl font-bold text-blue-900">
-          {Math.round(result.score)} <span className="text-base font-normal text-slate-600">{t.scoreOutOf}</span>
-        </p>
-
-        {result.filterReasons.length > 0 && (
-          <div className="mt-4 rounded-lg bg-amber-50 p-4 text-amber-950">
-            <p className="font-bold">{t.filteredTitle}</p>
-            <ul className="mt-1 list-disc ps-5 text-sm">
-              {result.filterReasons.map((reason) => (
-                <li key={filterReasonKey(reason)}>{filterReasonText(reason, settlement)}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+      <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
+        <div>
+          <p className="text-sm text-slate-600">{t.yourScore}</p>
+          <p className="text-4xl font-bold text-blue-900">
+            {Math.round(result.score)} <span className="text-base font-normal text-slate-600">{t.scoreOutOf}</span>
+          </p>
+        </div>
+        <FilterWarning profile={profile} settlement={settlement} />
       </div>
 
       <div>

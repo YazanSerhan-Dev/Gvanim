@@ -99,6 +99,8 @@ export default function ScoreBreakdown({ settlement, averages, match }: ScoreBre
           )}
         </table>
       </div>
+      {/* Each value is rounded on its own, so the column may not add up exactly to the total (audit #4, F-44) */}
+      {match && <p className="mt-2 text-xs text-slate-600">{t.roundingNote}</p>}
     </div>
   )
 }

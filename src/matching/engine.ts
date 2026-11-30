@@ -95,18 +95,20 @@ export function matchSettlement(profile: FamilyProfile, settlement: Settlement, 
   return { settlement, score, contributions, strengths, filterReasons: filterReasons(profile, settlement) }
 }
 
-// Best score first. Equal scores are ordered by name, so the list never jumps around between visits.
-function byScore(a: MatchResult, b: MatchResult): number {
-  return b.score - a.score || a.settlement.name.localeCompare(b.settlement.name, 'he')
-}
+// locale: the interface's language, for sorting names (the pages pass texts.locale)
+export function matchSettlements(profile: FamilyProfile, settlements: Settlement[], locale = 'he'): MatchOutcome {
+  const byName = (a: MatchResult, b: MatchResult) => a.settlement.name.localeCompare(b.settlement.name, locale)
+  // Best score first. Equal scores are ordered by name, so the list never jumps around between visits.
+  const byScore = (a: MatchResult, b: MatchResult) => b.score - a.score || byName(a, b)
 
-export function matchSettlements(profile: FamilyProfile, settlements: Settlement[]): MatchOutcome {
   // The baseline is the whole cluster, not only the settlements that pass the family's filters
   const averages = averageScores(settlements)
   const results = settlements.map((settlement) => matchSettlement(profile, settlement, averages))
   return {
     matches: results.filter((result) => result.filterReasons.length === 0).sort(byScore),
-    filteredOut: results.filter((result) => result.filterReasons.length > 0).sort(byScore),
+    // Filtered-out settlements aren't matches, so they're listed by name. Ordering them by score would be
+    // a hidden general ranking whenever the weights are equal (audit #4, F-43).
+    filteredOut: results.filter((result) => result.filterReasons.length > 0).sort(byName),
   }
 }
 

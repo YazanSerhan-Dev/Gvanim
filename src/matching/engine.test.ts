@@ -129,6 +129,16 @@ describe('filters', () => {
 })
 
 describe('order', () => {
+  it('lists filtered-out settlements by name, not by score, so they never form a hidden ranking (audit #4, F-43)', () => {
+    const wantsKibbutz = { ...createEmptyProfile(), filters: { ...noFilters(), settlementTypes: ['kibbutz' as const] } }
+    const outcome = matchSettlements(wantsKibbutz, [
+      settlement('ב', sameScoreEverywhere(90)),
+      settlement('ג', sameScoreEverywhere(80)),
+      settlement('א', sameScoreEverywhere(60)),
+    ])
+    expect(outcome.filteredOut.map((result) => result.settlement.id)).toEqual(['א', 'ב', 'ג'])
+  })
+
   it('orders settlements with the same score by name, so the list is stable', () => {
     const outcome = matchSettlements(createEmptyProfile(), [
       settlement('ג', sameScoreEverywhere(70)),

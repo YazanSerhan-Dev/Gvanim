@@ -64,7 +64,7 @@ function Results({ profile, data }: { profile: FamilyProfile; data: SettlementDa
     return <p className="rounded-xl bg-slate-100 p-6 text-center text-slate-700">{texts.loading.noData}</p>
   }
 
-  const { matches, filteredOut } = matchSettlements(profile, data.settlements)
+  const { matches, filteredOut } = matchSettlements(profile, data.settlements, texts.locale)
   const councilsById = new Map(data.councils.map((council) => [council.id, council]))
   const balanced = allWeightsEqual(profile.weights)
 
