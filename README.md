@@ -48,7 +48,7 @@ Planned, as named in the project spec: React-Leaflet (map), Turf.js (hexagon gri
 |-------|------|------------------|
 | `/` | `HomePage` | Choose a track (family / professional / educator / returning) |
 | `/questionnaire` | `QuestionnairePage` | "The family's colour" questionnaire, domain sliders, must-have thresholds (built: steps 1–3) |
-| `/result` | `FamilyColorPage` | The family's colour fingerprint |
+| `/result` | `FamilyColorPage` | The family's colour fingerprint (built: arcs, leading domains, shares, answers summary) |
 | `/match` | `MatchPage` | Match map + ranked list |
 | `/settlements/:id` | `SettlementPage` | "Why here" |
 | `/compare` | `ComparePage` | Radar comparison with up to 3 settlements |
@@ -66,10 +66,12 @@ src/
   App.tsx               the route table, wrapped in the family profile store
   index.css             Tailwind and the font
   pages/                one short file per route; the only place that combines features
-  profile/              Interface 1, "the family's colour": the questionnaire and the family profile store
+  profile/              Interface 1, "the family's colour": the questionnaire, the family profile store,
+                        and the result page (colour fingerprint, domain shares, answers summary)
   components/           shared UI: Layout, Header, Footer, Logo, ChoiceChip, PagePlaceholder, usePageTitle
   assets/fonts/         the Rubik font (Hebrew, Latin, Arabic), served from this site
-  domain/               the data model: domains and colours, tracks, filter types, the FamilyProfile type
+  domain/               the data model: domains and colours, tracks, filter types, the FamilyProfile type,
+                        and weight calculations shared with the future match engine (weights.ts)
   texts/                all interface text (he.ts). A new language is one new file
   services/             the only code that loads or saves data (today: the profile in sessionStorage)
 ```
@@ -90,6 +92,10 @@ Coming next, each in its own folder: `matching/` (the match engine and results),
 ### The family profile store
 
 The questionnaire's answers are needed on several pages, so they live in one place: `ProfileProvider` (React Context + `useReducer`) wraps the whole app. Any component reads or changes them with `useProfile()`. Every change is an action handled in `profile/profileReducer.ts`. The answers are kept in `sessionStorage`: they survive a refresh and never leave the device (anonymous by default, as the spec requires), and the "מחיקת התשובות" button deletes them. Saved answers are checked value by value when loaded (`parseProfile` in `domain/profile.ts`), so old or broken data can't break the app.
+
+### The family's colour
+
+Each domain's **share** is its weight divided by the sum of all weights (`weightShares` in `domain/weights.ts`). It's the same "weight" the spec's match formula uses: Σ(weight × score) ÷ Σ(weights). If every weight is 0, all domains count equally. The fingerprint draws one half-circle arc per domain, as thick as its share, always in the same ring order. The headline shows the two strongest domains that have any weight at all. Percentages use the largest-remainder method, so they always add up to exactly 100.
 
 The questionnaire's current step is in the URL (`/questionnaire?step=2`), so the phone's Back button, a refresh, and links all work step by step.
 

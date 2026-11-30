@@ -15,7 +15,7 @@ export type DomainId =
 export interface Domain {
   id: DomainId
   color: string // the domain's colour, for dots, legends, charts and the map
-  controlColor: string // for sliders and checkboxes: at least 3:1 contrast on white, so low-vision users can see them
+  controlColor: string // at least 3:1 contrast on white: for sliders, checkboxes and large coloured text
 }
 
 // Record<DomainId, ...> makes TypeScript complain if a domain is missing here.

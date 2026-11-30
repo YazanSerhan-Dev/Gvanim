@@ -17,6 +17,18 @@ const domains: Record<DomainId, { name: string; fullName: string }> = {
   culture: { name: 'תרבות', fullName: 'תרבות, פנאי וספורט' },
 }
 
+// How each domain reads inside a sentence: "אתם מחפשים <phrase> ו<phrase>."
+const domainPhrases: Record<DomainId, string> = {
+  community: 'קהילה פעילה ומלכדת',
+  education: 'מערכת חינוך חזקה',
+  housing: 'דיור זמין ובמחיר נגיש',
+  nature: 'טבע, נוף ושקט',
+  employment: 'קרבה למקומות עבודה',
+  health: 'שירותי בריאות נגישים',
+  transport: 'תחבורה נוחה',
+  culture: 'חיי תרבות ופנאי עשירים',
+}
+
 const tracks: Record<TrackId, { name: string; description: string }> = {
   family: { name: 'משפחה', description: 'מחפשים בית לכל המשפחה' },
   professional: { name: 'איש/אשת מקצוע', description: 'עוברים בעקבות עבודה או תחום עיסוק' },
@@ -42,6 +54,7 @@ export const he = {
   appName: 'גוונים',
   appTitle: 'גוונים – מצפן המגורים של הגליל המזרחי',
   domains,
+  domainPhrases,
   tracks,
   settlementTypes,
   housingTypes,
@@ -108,16 +121,40 @@ export const he = {
     clearConfirm: 'למחוק את כל התשובות ולהתחיל מחדש?',
   },
 
+  familyColor: {
+    title: 'הצבע שלכם',
+    intro: 'זו טביעת הצבע שלכם: כל קשת היא תחום חיים, וככל שהקשת רחבה יותר, התחום חשוב לכם יותר.',
+    notStartedTitle: 'עוד אין לכם צבע',
+    notStarted: 'ענו על השאלון הקצר, ונראה לכם מה הצבע שלכם ואיפה הוא פוגש את המרחב.',
+    startQuestionnaire: 'למילוי השאלון',
+    description: (firstPhrase: string, secondPhrase: string) => `אתם מחפשים ${firstPhrase} ו${secondPhrase}.`,
+    descriptionSingle: (phrase: string) => `אתם מחפשים בעיקר ${phrase}.`,
+    balancedTitle: 'צבע מאוזן',
+    balancedDescription: 'כל התחומים חשובים לכם באותה מידה: אתם מחפשים מקום מאוזן, בלי תחום אחד שבולט מעל האחרים.',
+    allZeroNote: 'סימנתם את כל התחומים כ״כלל לא״, ולכן כולם נספרים באותה מידה.',
+    sharesTitle: 'כמה משקל יש לכל תחום',
+    percent: (value: number) => `${value}%`,
+    answersTitle: 'מה בחרתם',
+    track: 'מסלול',
+    settlementTypes: 'סוג יישוב',
+    housingTypes: 'סוג דיור',
+    maxTravel: 'זמן נסיעה לעבודה',
+    thresholds: 'ספי חובה',
+    any: 'כל הסוגים',
+    anyTravel: 'לא משנה',
+    minutes: (minutes: number) => `עד ${minutes} דק׳`,
+    noThresholds: 'אין',
+    thresholdItem: (domainName: string, score: number) => `${domainName}: ${score} ומעלה`,
+    showMap: 'הראו לי איפה זה במפה',
+    editAnswers: 'שינוי התשובות',
+    requestSupport: 'רוצים ליווי אישי במעבר? בקשת ליווי מ-WELCOME',
+  },
+
   placeholder: {
     inProgress: 'בבנייה',
   },
 
   pages: {
-    familyColor: {
-      title: 'הצבע של המשפחה',
-      description:
-        'טביעת הצבע של המשפחה: קשתות שרוחב כל אחת מהן הוא משקל התחום, פס צבע פרופורציונלי, ותיאור לפי שני התחומים הבולטים (למשל ״קהילה + חינוך״).',
-    },
     match: {
       title: 'מפת ההתאמה שלכם',
       description:

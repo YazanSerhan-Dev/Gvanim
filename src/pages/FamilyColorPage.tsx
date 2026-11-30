@@ -1,6 +1,5 @@
-import PagePlaceholder from '../components/PagePlaceholder'
-import { texts } from '../texts'
+import FamilyColor from '../profile/FamilyColor'
 
 export default function FamilyColorPage() {
-  return <PagePlaceholder title={texts.pages.familyColor.title} description={texts.pages.familyColor.description} />
+  return <FamilyColor />
 }
