@@ -1,10 +1,6 @@
 import PagePlaceholder from '../components/PagePlaceholder'
+import { texts } from '../texts'
 
 export default function MatchPage() {
-  return (
-    <PagePlaceholder
-      title="מפת ההתאמה שלכם"
-      description="מפת משושים של האשכול הצבועה לפי ציון ההתאמה, ברמות תא, יישוב ומועצה, לצד רשימה מדורגת של היישובים. יישובים שסוננו מוצגים בנפרד עם סיבת הסינון."
-    />
-  )
+  return <PagePlaceholder title={texts.pages.match.title} description={texts.pages.match.description} />
 }

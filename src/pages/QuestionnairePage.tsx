@@ -1,18 +1,20 @@
+import { useEffect } from 'react'
 import { useSearchParams } from 'react-router'
-import PagePlaceholder from '../components/PagePlaceholder'
-import { TRACKS } from '../domain/tracks'
+import { isTrackId } from '../domain/tracks'
+import { useProfile } from '../profile/ProfileContext'
+import Questionnaire from '../profile/Questionnaire'
 
 export default function QuestionnairePage() {
-  // The home page links here with ?track=family (or another track id)
+  // The home page links here with ?track=family (or another track). Anything invalid is ignored.
   const [searchParams] = useSearchParams()
-  const track = TRACKS.find((t) => t.id === searchParams.get('track'))
+  const trackParam = searchParams.get('track')
+  const { dispatch } = useProfile()
 
-  return (
-    <PagePlaceholder
-      title="מה חשוב לכם?"
-      description="שאלון של 5–7 דקות בארבעה שלבים: היכרות ומסננים, דירוג שמונת התחומים במחוונים צבעוניים, העדפות עומק וספי חובה, ותוצאה."
-    >
-      {track && <p className="mt-4 font-medium">המסלול שנבחר: {track.name}</p>}
-    </PagePlaceholder>
-  )
+  useEffect(() => {
+    if (isTrackId(trackParam)) {
+      dispatch({ type: 'setTrack', track: trackParam })
+    }
+  }, [trackParam, dispatch])
+
+  return <Questionnaire />
 }

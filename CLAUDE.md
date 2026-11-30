@@ -20,8 +20,23 @@ Colour-coded residence-matching web app for the Eastern Galilee cluster and the 
 - `erasableSyntaxOnly` is on, so **no `enum`**: use union types (`type TrackId = 'family' | ...`). `verbatimModuleSyntax` is on, so import types with `import type`.
 - The UI is Hebrew and right-to-left (`<html lang="he" dir="rtl">`). Use Tailwind's logical classes (`ms-`, `me-`, `ps-`, `pe-`, `text-start`) instead of left/right ones.
 - Domain colours come only from `src/domain/domains.ts`. Always show a domain's name next to its colour.
-- Data is loaded and saved only through `src/services/` (when it exists), never fetched directly from pages.
 - To add a page: create `src/pages/NamePage.tsx`, add a `<Route>` in `App.tsx`, and a link in `Header.tsx` if it belongs in the nav. Update the Screens table in `README.md`.
+
+## Structure and flexibility rules
+
+The project will change a lot (real GIS data, a backend, questionnaire changes, Arabic/English), so each kind of change must touch one place.
+
+| Folder | Holds | Rule |
+|--------|-------|------|
+| `pages/` | One short file per route | The only place that combines feature folders |
+| `profile/`, later `map/`, `matching/`, `welcome/`, ... | One feature each (Lecture 3 "logic packages") | May import `domain/`, `texts/`, `services/`, `components/` and `matching/`'s calculations. Never another feature's components. Create the folder only when building the feature |
+| `components/` | Shared UI used by several features | No feature logic |
+| `domain/` | The data model: ids, colours, lists, types | No text, no React |
+| `texts/` | **All** interface text, including domain, track and type names | No Hebrew typed inside components. Add a key to `texts/he.ts` instead |
+| `services/` | The only code that loads or saves data | Pages and components never fetch or touch storage directly |
+
+- The family's answers live in one store: read and change them with `useProfile()`. Changes go only through the actions in `profile/profileReducer.ts`.
+- Lists that drive the UI (domains, tracks, filter types) are data in `domain/`. Screens are built by mapping over them, so adding an item never needs a component change.
 
 ## Saving tokens
 

@@ -47,7 +47,7 @@ Planned, as named in the project spec: React-Leaflet (map), Turf.js (hexagon gri
 | Route | Page | Spec requirement |
 |-------|------|------------------|
 | `/` | `HomePage` | Choose a track (family / professional / educator / returning) |
-| `/questionnaire` | `QuestionnairePage` | "The family's colour" questionnaire, domain sliders, must-have thresholds |
+| `/questionnaire` | `QuestionnairePage` | "The family's colour" questionnaire, domain sliders, must-have thresholds (built: steps 1–3) |
 | `/result` | `FamilyColorPage` | The family's colour fingerprint |
 | `/match` | `MatchPage` | Match map + ranked list |
 | `/settlements/:id` | `SettlementPage` | "Why here" |
@@ -58,23 +58,36 @@ Planned, as named in the project spec: React-Leaflet (map), Turf.js (hexagon gri
 
 ## Structure
 
+Organized by Lecture 3's method: each feature is a "logic package" folder, with low coupling between folders and high cohesion inside each one.
+
 ```
 src/
   main.tsx              entry point: mounts <App /> inside the router
-  App.tsx               the route table
+  App.tsx               the route table, wrapped in the family profile store
   index.css             Tailwind and the font
-  domain/               shared data model: the 8 domains and their colours, the tracks
-  components/           shared UI: Layout, Header, Footer, Logo
-  pages/                one file per route
+  pages/                one short file per route; the only place that combines features
+  profile/              Interface 1, "the family's colour": the questionnaire and the family profile store
+  components/           shared UI: Layout, Header, Footer, Logo, ChoiceChip, PagePlaceholder
+  domain/               the data model: domains and colours, tracks, filter types, the FamilyProfile type
+  texts/                all interface text (he.ts). A new language is one new file
+  services/             the only code that loads or saves data (today: the profile in sessionStorage)
 ```
 
-Planned as the app grows (client-side architecture: low coupling between folders, high cohesion inside each):
+Coming next, each in its own folder: `matching/` (the match engine and results), `map/` (Interface 2, the hexagon map), `welcome/` (the support request).
 
-```
-  features/<name>/      the logic and components of one feature (questionnaire, matching, map, ...)
-  services/             the ONLY place that loads or saves data. Today: JSON files.
-                        Later: an API (Express/MongoDB or Supabase) without touching the pages.
-```
+### Where each future change lands
+
+| Change | Files to touch |
+|--------|----------------|
+| Real data from the cluster's GIS, or a backend (Express/MongoDB or Supabase) | `services/` only |
+| New or changed questionnaire questions | `profile/` and `texts/` |
+| Add or rename a domain, change a colour | `domain/domains.ts` and `texts/he.ts` |
+| Arabic or English | a new file in `texts/` |
+| A new feature | a new folder and one route |
+
+### The family profile store
+
+The questionnaire's answers are needed on several pages, so they live in one place: `ProfileProvider` (React Context + `useReducer`) wraps the whole app. Any component reads or changes them with `useProfile()`. Every change is an action handled in `profile/profileReducer.ts`. The answers are kept in `sessionStorage`: they survive a refresh, never leave the device, and disappear when the tab closes (anonymous by default, as the spec requires).
 
 ## Working together
 

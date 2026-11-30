@@ -1,10 +1,6 @@
 import PagePlaceholder from '../components/PagePlaceholder'
+import { texts } from '../texts'
 
 export default function AdminPage() {
-  return (
-    <PagePlaceholder
-      title="ניהול נתונים"
-      description="עדכון מדדים וציונים לפי יישוב ותחום, טעינת קבצי נתונים, וניהול מקור ותאריך עדכון לכל שכבה. התאריך מוצג גם בממשק הציבורי."
-    />
-  )
+  return <PagePlaceholder title={texts.pages.admin.title} description={texts.pages.admin.description} />
 }

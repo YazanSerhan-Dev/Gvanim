@@ -1,10 +1,6 @@
 import PagePlaceholder from '../components/PagePlaceholder'
+import { texts } from '../texts'
 
 export default function ProDashboardPage() {
-  return (
-    <PagePlaceholder
-      title="ממשק מקצועי ולוח ביקושים"
-      description="לרשויות ולצוות WELCOME, עם התחברות: הדלקה וכיבוי של תחומים, השוואת יישוב לממוצע האשכולי, וגרפים של ביקוש מצרפי ואנונימי."
-    />
-  )
+  return <PagePlaceholder title={texts.pages.pro.title} description={texts.pages.pro.description} />
 }

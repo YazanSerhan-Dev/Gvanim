@@ -1,10 +1,6 @@
 import PagePlaceholder from '../components/PagePlaceholder'
+import { texts } from '../texts'
 
 export default function ComparePage() {
-  return (
-    <PagePlaceholder
-      title="השוואת פרופילים"
-      description="תרשים רדאר שמשווה את פרופיל ההעדפות של המשפחה לפרופילים של עד שלושה יישובים שנבחרו."
-    />
-  )
+  return <PagePlaceholder title={texts.pages.compare.title} description={texts.pages.compare.description} />
 }

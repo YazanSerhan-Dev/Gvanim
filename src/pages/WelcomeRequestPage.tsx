@@ -1,10 +1,6 @@
 import PagePlaceholder from '../components/PagePlaceholder'
+import { texts } from '../texts'
 
 export default function WelcomeRequestPage() {
-  return (
-    <PagePlaceholder
-      title="בקשת ליווי מ-WELCOME"
-      description="טופס לבקשת ליווי אישי. הפרופיל, האזורים המובילים וסיבות ההתאמה נשלחים לצוות WELCOME רק אחרי סימון הסכמה מפורשת."
-    />
-  )
+  return <PagePlaceholder title={texts.pages.welcome.title} description={texts.pages.welcome.description} />
 }
