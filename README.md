@@ -13,9 +13,9 @@ Team B10 project for Advanced Web Technologies (61776), Braude, winter 2026–27
 | Name | Role |
 |------|------|
 | Yazan Serhan | |
-| | |
-| | |
-| | |
+| Fares Naser | |
+| Lamis Odatalla | |
+| Tali Hamoud | |
 
 ## Run it
 
