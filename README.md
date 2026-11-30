@@ -84,6 +84,8 @@ src/
                         settlement data (settlementService.ts + the useSettlementData hook)
 public/data/            the demo settlement data (settlements.json)
 scripts/                generate-demo-scores.mjs: makes the random demo scores (npm run demo-data)
+docs/                   course documents: B10_Win27.docx (the HW1 Word file, a draft for the team to
+                        complete) and use-case-diagram.png
 ```
 
 Coming next, each in its own folder: `map/` (Interface 2, the hexagon map), `welcome/` (the support request).
