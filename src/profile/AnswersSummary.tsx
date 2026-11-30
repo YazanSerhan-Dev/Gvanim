@@ -9,7 +9,7 @@ interface AnswersSummaryProps {
 // "What you chose": the track, the hard filters and the must-have thresholds, as a term/value list
 export default function AnswersSummary({ profile }: AnswersSummaryProps) {
   const t = texts.familyColor
-  const { settlementTypes, housingTypes, maxTravelMinutes } = profile.filters
+  const { settlementTypes, housingTypes } = profile.filters
 
   const thresholds: string[] = []
   for (const domain of DOMAINS) {
@@ -29,7 +29,6 @@ export default function AnswersSummary({ profile }: AnswersSummaryProps) {
       term: t.housingTypes,
       value: housingTypes.length > 0 ? housingTypes.map((type) => texts.housingTypes[type]).join(', ') : t.any,
     },
-    { term: t.maxTravel, value: maxTravelMinutes === null ? t.anyTravel : t.minutes(maxTravelMinutes) },
     { term: t.thresholds, value: thresholds.length > 0 ? thresholds.join(', ') : t.noThresholds },
   ]
 

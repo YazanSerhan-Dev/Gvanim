@@ -12,7 +12,6 @@ export type ProfileAction =
   | { type: 'setThreshold'; domain: DomainId; value: number | null } // null removes the threshold
   | { type: 'toggleSettlementType'; settlementType: SettlementType }
   | { type: 'toggleHousingType'; housingType: HousingType }
-  | { type: 'setMaxTravelMinutes'; minutes: number | null }
   | { type: 'reset' }
 
 // Adds the item if it's missing, removes it if it's there. <T> lets it work for any list type.
@@ -50,9 +49,6 @@ export function profileReducer(profile: FamilyProfile, action: ProfileAction): F
         ...profile,
         filters: { ...profile.filters, housingTypes: toggle(profile.filters.housingTypes, action.housingType) },
       }
-
-    case 'setMaxTravelMinutes':
-      return { ...profile, filters: { ...profile.filters, maxTravelMinutes: action.minutes } }
 
     case 'reset':
       return createEmptyProfile()

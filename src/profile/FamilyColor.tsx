@@ -86,7 +86,7 @@ export default function FamilyColor() {
           to="/match"
           className="rounded-xl bg-blue-700 px-6 py-3 text-center font-bold text-white hover:bg-blue-800"
         >
-          {t.showMap}
+          {t.showMatches}
         </Link>
         <Link
           to="/questionnaire?step=2"

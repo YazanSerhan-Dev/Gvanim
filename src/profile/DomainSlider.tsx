@@ -1,5 +1,6 @@
 import type { Domain } from '../domain/domains'
-import { MAX_SCORE, importanceLevel } from '../domain/profile'
+import { importanceLevel } from '../domain/profile'
+import { MAX_SCORE } from '../domain/scores'
 import { texts } from '../texts'
 
 interface DomainSliderProps {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import demoData from '../../public/data/settlements.json'
-import { parseSettlementData } from './settlements'
+import { averageScores, parseSettlementData } from './settlements'
 
 const scores = { community: 70, education: 70, housing: 70, nature: 70, employment: 70, health: 70, transport: 70, culture: 70 }
 const layer = { source: 'test', updatedAt: '2026-11-30', synthetic: true }
@@ -44,8 +44,31 @@ describe('parseSettlementData', () => {
     expect(() => parseSettlementData({ councils, settlements: [] })).toThrow()
   })
 
+  it('refuses an update date that is not a real date', () => {
+    expect(() => parseSettlementData({ ...withSettlements([]), layer: { ...layer, updatedAt: 'yesterday' } })).toThrow()
+  })
+
+  it('keeps only the first settlement when an id appears twice (audit #3, F-40)', () => {
+    const data = parseSettlementData(
+      withSettlements([
+        { id: 'twice', name: 'ראשון', councilId: 'c1', type: 'moshav', housingTypes: [], scores },
+        { id: 'twice', name: 'שני', councilId: 'c1', type: 'moshav', housingTypes: [], scores },
+      ]),
+    )
+    expect(data.settlements.map((settlement) => settlement.name)).toEqual(['ראשון'])
+  })
+
   it('treats data as synthetic unless it says synthetic: false', () => {
     expect(parseSettlementData({ ...withSettlements([]), layer: { source: 's', updatedAt: '2026-11-30' } }).layer.synthetic).toBe(true)
+  })
+})
+
+describe('averageScores', () => {
+  it('averages every domain over the settlements', () => {
+    const low = { id: 'a', name: 'א', councilId: 'c1', type: 'moshav' as const, housingTypes: [], scores: { ...scores, education: 60 } }
+    const high = { ...low, id: 'b', scores: { ...scores, education: 80 } }
+    expect(averageScores([low, high]).education).toBe(70)
+    expect(averageScores([low, high]).community).toBe(70)
   })
 })
 
@@ -63,5 +86,11 @@ describe('the demo data file', () => {
   it('has unique settlement ids', () => {
     const ids = demoData.settlements.map((settlement) => settlement.id)
     expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('keeps every demo score in the neutral 60–80 band, so no real place looks weak (audit #3, F-14)', () => {
+    const allScores = parseSettlementData(demoData).settlements.flatMap((settlement) => Object.values(settlement.scores))
+    expect(Math.min(...allScores)).toBeGreaterThanOrEqual(60)
+    expect(Math.max(...allScores)).toBeLessThanOrEqual(80)
   })
 })

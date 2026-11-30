@@ -4,13 +4,13 @@ Colour-coded residence-matching web app for the Eastern Galilee cluster and the 
 
 ## Commands
 
-- `npm install`, `npm run dev`, `npm run build` (runs `tsc -b`, so it fails on type errors), `npm run lint` (oxlint), `npm test` (Vitest)
+- `npm install`, `npm run dev`, `npm run build` (runs `tsc -b`, so it fails on type errors), `npm run lint` (oxlint), `npm test` (Vitest), `npm run demo-data` (regenerates the demo scores)
 - Before every commit: lint, test and build must all pass.
 
 ## Hard rules
 
 - **Commits and pull requests have Yazan as the only author.** Never add a `Co-Authored-By` trailer or any other AI attribution to commit messages or PR descriptions.
-- **Never commit to `main`.** Each team member works on their own branch. **All of Yazan's work goes on the branch `YazanSerhan`**: switch to it (and pull) before the first edit. Merge `YazanSerhan` into `main` only when Yazan asks.
+- **Never commit to `main`.** Each team member works on their own branch. **All of Yazan's work goes on the branch `YazanSerhan`**: switch to it (and pull) before the first edit. Work reaches `main` through a pull request that a teammate reviews and merges (as the README says); Claude merges `YazanSerhan` into `main` only when Yazan asks.
 - **AI disclosure is still required by the course.** After any work Claude does here, add a row to `AI_USAGE.md` (date, tool, what it helped with) and write "TODO: fill in what we read and checked ourselves" in the last column. Never fill in that column.
 - The team must be able to explain every line to the lecturer. Write simple, standard code at the course's level. When you use something new, explain it in a sentence or two.
 - Ask before adding a new library. The spec already names React-Leaflet or MapLibre, Turf.js, GeoJSON, Recharts or D3, data.gov.il or OpenStreetMap, and MongoDB or Firebase.
@@ -30,7 +30,9 @@ Real families will use Gvanim to decide where to live, under the cluster's name.
 
 - **Accessibility, Israeli standard IS 5568 (WCAG 2.0 AA).** Use real form elements: one choice from several is a radio group, several choices are checkboxes (`components/ChoiceChip.tsx` does both), sliders are `<input type="range">` with a `<label>`. Never a clickable `<div>`. Every page calls `usePageTitle(...)`. When content changes without a page change (like a questionnaire step), move focus to its heading. Keep a visible focus ring. Body text on light backgrounds is `slate-600` or darker.
 - **Privacy, Israeli Privacy Protection Law.** Anonymous by default, collect only what a feature needs, explicit consent before anything leaves the device. No requests to third-party servers (fonts, CDNs, analytics) without consent: serve assets from this site, like the Rubik font in `src/assets/fonts/`.
-- **Honest data.** Synthetic or demo data is always labelled as such. Every data layer shows its source and update date: every screen that shows settlement data renders `components/DataNotice.tsx`. The demo settlements in `public/data/settlements.json` are real names with made-up scores; never present them as facts.
+- **Honest data.** Synthetic or demo data is always labelled as such. Every data layer shows its source and update date: every screen that shows settlement data renders `components/DataNotice.tsx`. The demo settlements in `public/data/settlements.json` are real names with made-up scores; never present them as facts. Demo scores come only from `npm run demo-data` (random 60–80, no pattern by settlement type or community, so no real place looks weak): never hand-edit them. Don't add or remove localities until the cluster sends its official list of authorities.
+- **The cluster's principles.** "Match, not ranking": never show a general ranking of settlements (when every weight is equal, the match page shows no ranking). "Why here" reasons are only domains where the settlement is above the cluster average, always shown with the score and the average.
+- **Collect only what's used.** Don't ask a question the app doesn't use yet (that's why there's no travel-time question until the workplace is asked).
 - **Correctness.** Every change to `matching/engine.ts` or to the calculations in `domain/` comes with a test. The match engine's tests include the working paper's worked example (67.1 / 70.3 / 64.1 filtered); they must keep passing.
 - **Real-world use.** Works on a phone and a slow connection, with loading, empty and error states on every screen that shows data: load settlement data with `useSettlementData()` and show `components/DataLoadStatus.tsx` until it's ready.
 

@@ -1,6 +1,5 @@
 import type { DomainId } from '../domain/domains'
 import type { HousingType, SettlementType } from '../domain/filters'
-import type { CouncilType } from '../domain/settlements'
 import type { TrackId } from '../domain/tracks'
 
 // All the Hebrew text in the interface, in one place.
@@ -37,12 +36,6 @@ const tracks: Record<TrackId, { name: string; description: string }> = {
   returning: { name: 'תושבים חוזרים', description: 'חוזרים לגור בגליל המזרחי' },
 }
 
-const councilTypes: Record<CouncilType, string> = {
-  city: 'עירייה',
-  localCouncil: 'מועצה מקומית',
-  regionalCouncil: 'מועצה אזורית',
-}
-
 const settlementTypes: Record<SettlementType, string> = {
   city: 'עיר',
   localCouncil: 'מועצה מקומית',
@@ -64,18 +57,17 @@ export const he = {
   domains,
   domainPhrases,
   tracks,
-  councilTypes,
   settlementTypes,
   housingTypes,
 
   layout: {
-    skipToContent: 'דלג לתוכן הראשי',
+    skipToContent: 'דילוג לתוכן הראשי',
   },
 
   nav: {
     label: 'ניווט ראשי',
     questionnaire: 'השאלון',
-    match: 'מפת התאמה',
+    match: 'יישובים מתאימים',
     compare: 'השוואה',
     welcome: 'בקשת ליווי',
   },
@@ -104,9 +96,6 @@ export const he = {
       track: 'מי אתם?',
       settlementTypes: 'סוג יישוב (אפשר לבחור כמה, או לא לבחור כלל)',
       housingTypes: 'סוג דיור',
-      maxTravel: 'זמן נסיעה מרבי למקום העבודה',
-      minutes: (minutes: number) => `עד ${minutes} דק׳`,
-      anyTravel: 'לא משנה',
     },
     importance: {
       title: 'מה חשוב לכם?',
@@ -147,21 +136,19 @@ export const he = {
     track: 'מסלול',
     settlementTypes: 'סוג יישוב',
     housingTypes: 'סוג דיור',
-    maxTravel: 'זמן נסיעה לעבודה',
     thresholds: 'ספי חובה',
     any: 'כל הסוגים',
-    anyTravel: 'לא משנה',
-    minutes: (minutes: number) => `עד ${minutes} דק׳`,
     noThresholds: 'אין',
     thresholdItem: (domainName: string, score: number) => `${domainName}: ${score} ומעלה`,
-    showMap: 'הראו לי איפה זה במפה',
+    showMatches: 'לרשימת היישובים שמתאימים לכם',
     editAnswers: 'שינוי התשובות',
     requestSupport: 'רוצים ליווי אישי במעבר? בקשת ליווי מ-WELCOME',
   },
 
   dataNotice: {
     synthetic: 'נתוני הדגמה',
-    syntheticExplanation: 'שמות היישובים אמיתיים, אבל הציונים בתחומים סינתטיים ואינם משקפים את המצב בפועל.',
+    syntheticExplanation:
+      'שמות היישובים אמיתיים, אבל הציונים בתחומים נוצרו באקראי לצורך הדגמה בלבד ואינם משקפים את המצב בפועל.',
     source: 'מקור',
     updated: 'עודכן',
   },
@@ -170,6 +157,7 @@ export const he = {
     settlements: 'טוענים את נתוני היישובים…',
     error: 'לא הצלחנו לטעון את נתוני היישובים. בדקו את החיבור לאינטרנט ונסו שוב.',
     retry: 'לנסות שוב',
+    noData: 'כרגע אין נתוני יישובים זמינים. נסו שוב מאוחר יותר.',
   },
 
   match: {
@@ -181,12 +169,20 @@ export const he = {
     matchesTitle: (count: number) => (count === 1 ? 'יישוב אחד מתאים לכם' : `${count} יישובים מתאימים לכם`),
     noMatches: 'אף יישוב לא עבר את המסננים וספי החובה שבחרתם. נסו להוריד סף חובה או לבחור יותר סוגי יישובים.',
     editAnswers: 'שינוי התשובות',
-    score: 'התאמה',
-    rank: (rank: number) => `מקום ${rank}`,
+    score: 'ציון התאמה',
+    scoreOutOf: 'מתוך 100',
     reasonsLabel: 'למה כאן',
+    reasonsHelp: 'ליד כל יישוב מופיעים התחומים שחשובים לכם שבהם הוא מעל הממוצע באשכול, עם הציון שלו והממוצע.',
+    strengthDetail: (score: number, average: number) => `${score} (ממוצע ${average})`,
+    noStrengths: 'אין תחום שחשוב לכם שבו היישוב מעל הממוצע באשכול',
     details: (name: string) => `פרטים על ${name}`,
     detailsShort: 'פרטים',
-    travelNotApplied: 'שימו לב: זמן הנסיעה לעבודה עוד לא נכלל בחישוב, כי עדיין לא שאלנו איפה אתם עובדים.',
+    balancedTitle: 'קודם ספרו לנו מה חשוב לכם',
+    balancedText:
+      'דירגתם את כל התחומים באותה מידה, ולכן אין לנו לפי מה להתאים: כל דירוג היה רק ממוצע כללי, וגוונים לא מציג טבלת דירוג כללית של יישובים.',
+    setPriorities: 'לדירוג התחומים',
+    balancedListTitle: (count: number) =>
+      count === 1 ? 'יישוב אחד עובר את המסננים שבחרתם' : `${count} יישובים עוברים את המסננים שבחרתם, לפי סדר האלף־בית`,
     filteredTitle: (count: number) =>
       count === 1 ? 'יישוב אחד לא עבר את הסינון' : `${count} יישובים לא עברו את הסינון`,
     filteredIntro: 'היישובים האלה לא מוצגים בדירוג, וזו הסיבה:',
@@ -204,7 +200,7 @@ export const he = {
     settlement: {
       title: 'למה כאן?',
       description:
-        'פרטי היישוב: ציון ההתאמה, שלוש הסיבות העיקריות להתאמה לפי התחומים שתרמו הכי הרבה, ומקור ותאריך העדכון של הנתונים.',
+        'פרטי היישוב: ציון ההתאמה, התחומים שחשובים לכם שבהם היישוב מעל הממוצע באשכול, ומקור ותאריך העדכון של הנתונים.',
       idLabel: 'מזהה יישוב:',
     },
     compare: {

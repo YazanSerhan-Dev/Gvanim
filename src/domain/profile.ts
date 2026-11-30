@@ -1,11 +1,13 @@
 import { DOMAINS } from './domains'
 import type { DomainId } from './domains'
-import { HOUSING_TYPES, SETTLEMENT_TYPES, TRAVEL_TIME_OPTIONS } from './filters'
+import { HOUSING_TYPES, SETTLEMENT_TYPES } from './filters'
 import type { HousingType, SettlementType } from './filters'
+import { MAX_SCORE, isScore } from './scores'
 import { isTrackId } from './tracks'
 import type { TrackId } from './tracks'
 
 // Everything the questionnaire collects about a family. The match engine and every result screen read this.
+// Only what a feature uses is collected (privacy: data minimisation).
 export interface FamilyProfile {
   track: TrackId | null
   weights: Record<DomainId, number> // how important each domain is, 0–100
@@ -13,12 +15,10 @@ export interface FamilyProfile {
   filters: {
     settlementTypes: SettlementType[] // empty = any type
     housingTypes: HousingType[] // empty = any type
-    maxTravelMinutes: number | null // null = doesn't matter
   }
 }
 
 // The questionnaire's rules, in one place, so the questionnaire, the engine and the result pages agree
-export const MAX_SCORE = 100 // weights and domain scores are both 0–100
 export const DEFAULT_WEIGHT = 50
 export const IMPORTANCE_LEVEL_COUNT = 5 // not at all, a little, medium, important, critical
 export const IMPORTANT_WEIGHT = 60 // "important" and above: these domains are offered a must-have threshold
@@ -42,7 +42,7 @@ export function createEmptyProfile(): FamilyProfile {
     track: null,
     weights,
     thresholds: {},
-    filters: { settlementTypes: [], housingTypes: [], maxTravelMinutes: null },
+    filters: { settlementTypes: [], housingTypes: [] },
   }
 }
 
@@ -51,16 +51,12 @@ interface SavedProfile {
   track?: unknown
   weights?: Record<string, unknown>
   thresholds?: Record<string, unknown>
-  filters?: { settlementTypes?: unknown; housingTypes?: unknown; maxTravelMinutes?: unknown }
-}
-
-// A valid weight or domain score: a number from 0 to 100
-export function isScore(value: unknown): value is number {
-  return typeof value === 'number' && value >= 0 && value <= MAX_SCORE
+  filters?: { settlementTypes?: unknown; housingTypes?: unknown }
 }
 
 // Rebuilds a profile from saved data that may come from an older version of the app or be broken.
 // Starts from an empty profile and copies over only the values that are still valid.
+// Fields that no longer exist (like an old travel-time answer) are simply ignored.
 export function parseProfile(raw: unknown): FamilyProfile {
   const profile = createEmptyProfile()
   if (typeof raw !== 'object' || raw === null) return profile
@@ -82,10 +78,6 @@ export function parseProfile(raw: unknown): FamilyProfile {
   const housingTypes = saved.filters?.housingTypes
   if (Array.isArray(housingTypes)) {
     profile.filters.housingTypes = HOUSING_TYPES.filter((type) => housingTypes.includes(type))
-  }
-  const maxTravel = saved.filters?.maxTravelMinutes
-  if (TRAVEL_TIME_OPTIONS.includes(maxTravel as number | null)) {
-    profile.filters.maxTravelMinutes = maxTravel as number | null
   }
 
   return profile

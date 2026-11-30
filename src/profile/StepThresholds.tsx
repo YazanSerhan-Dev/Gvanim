@@ -1,5 +1,6 @@
 import { DOMAINS } from '../domain/domains'
-import { DEFAULT_THRESHOLD, IMPORTANT_WEIGHT, MAX_SCORE, MIN_THRESHOLD } from '../domain/profile'
+import { DEFAULT_THRESHOLD, IMPORTANT_WEIGHT, MIN_THRESHOLD } from '../domain/profile'
+import { MAX_SCORE } from '../domain/scores'
 import { texts } from '../texts'
 import { useProfile } from '../store/ProfileContext'
 

@@ -6,7 +6,7 @@ Guiding principle: **match, not rank**. There is no good or bad settlement, only
 
 Team B10 project for Advanced Web Technologies (61776), Braude, winter 2026–27, with the Eastern Galilee cluster and the WELCOME initiative.
 
-> **Demo data.** Until the cluster's regional GIS is ready, the app runs on a demo dataset: 21 real settlements in 10 authorities of the Eastern Galilee, with **synthetic domain scores**. It's labelled on every screen that shows it. The data has the same shape the real GIS API will return. Which authorities belong to the cluster, and the real scores, must come from the cluster.
+> **Demo data.** Until the cluster's regional GIS is ready, the app runs on a demo dataset: 21 real settlements in 10 authorities of the Eastern Galilee, with **random domain scores between 60 and 80**. It's labelled on every screen that shows it. The data has the same shape the real GIS API will return. The demo doesn't yet cover every community in the cluster: we're waiting for the cluster's official list of its 18 authorities and their localities, and the real scores.
 
 ## Team
 
@@ -30,6 +30,7 @@ npm run dev   # dev server; open the URL it prints
 | `npm run build` | Type-checks with TypeScript, then builds into `dist/` |
 | `npm run lint` | Lints with oxlint |
 | `npm test` | Runs the automated tests (Vitest): the match engine, weights, data and profile checks |
+| `npm run demo-data` | Regenerates the random demo scores in `public/data/settlements.json` |
 | `npm run preview` | Serves the built `dist/` |
 
 ## Stack
@@ -51,7 +52,7 @@ Planned, as named in the project spec: React-Leaflet (map), Turf.js (hexagon gri
 | `/` | `HomePage` | Choose a track (family / professional / educator / returning) |
 | `/questionnaire` | `QuestionnairePage` | "The family's colour" questionnaire, domain sliders, must-have thresholds (built: steps 1–3) |
 | `/result` | `FamilyColorPage` | The family's colour fingerprint (built: arcs, leading domains, shares, answers summary) |
-| `/match` | `MatchPage` | Match map + ranked list (built: ranked list and filtered-out list with reasons; the map is next) |
+| `/match` | `MatchPage` | Match map + ranked list (built: ranked list with "why here", filtered-out list with reasons; no map yet) |
 | `/settlements/:id` | `SettlementPage` | "Why here" |
 | `/compare` | `ComparePage` | Radar comparison with up to 3 settlements |
 | `/welcome` | `WelcomeRequestPage` | Request WELCOME support (explicit consent) |
@@ -81,6 +82,7 @@ src/
   services/             the only code that loads or saves data: the profile (sessionStorage) and the
                         settlement data (settlementService.ts + the useSettlementData hook)
 public/data/            the demo settlement data (settlements.json)
+scripts/                generate-demo-scores.mjs: makes the random demo scores (npm run demo-data)
 ```
 
 Coming next, each in its own folder: `map/` (Interface 2, the hexagon map), `welcome/` (the support request).
@@ -112,14 +114,14 @@ The questionnaire's current step is in the URL (`/questionnaire?step=2`), so the
 `matching/engine.ts` follows the spec's three steps, for one family and one settlement:
 
 1. **Filter.** The settlement is filtered out, with a reason, if its type isn't one the family chose, if it offers none of the housing types the family wants, or if its score in a domain is below the family's must-have threshold for that domain. A score exactly at the threshold passes.
-2. **Score.** `score = Σ (share × settlement's domain score)`, where each share is the domain's weight ÷ the sum of all weights. That's the spec's `Σ(weight × score) ÷ Σ(weights)`, a number from 0 to 100. If every weight is 0, every domain counts equally.
-3. **Explain.** Each domain's contribution is `share × score`. The three biggest are the "why here" reasons. A domain with no weight is never a reason.
+2. **Score.** `score = Σ (share × settlement's domain score)`, where each share is the domain's weight ÷ the sum of all weights. That's the spec's `Σ(weight × score) ÷ Σ(weights)`: a score from 0 to 100 (shown as "ציון התאמה … מתוך 100", not a percentage). If every weight is 0, every domain counts equally.
+3. **Explain ("why here").** A domain is a reason only if the settlement is **above the cluster average** in it, and the family gives it some weight. Reasons are ranked by `share × (score − cluster average)`, and the three biggest are shown with the settlement's score and the average. So a domain where a settlement is weak is never given as a reason to come, however much the family cares about it. The cluster average is the plain average over all settlements (`averageScores` in `domain/settlements.ts`).
 
-Settlements that pass are ranked by score (equal scores by name). The ranking is always personal: there's no overall table of settlements (principle "match, not ranking").
+Settlements that pass are ranked by score (equal scores by name). The ranking is always personal (principle "match, not ranking"). **If every weight is equal**, a ranking would only be a general average of all settlements, the "league table" the cluster's principles forbid. So the page shows no ranking and no scores: it asks the family to set priorities, and lists the settlements that pass the filters alphabetically.
 
-Not applied yet: the maximum travel time to work, because the questionnaire doesn't ask where the family works. The results page says so.
+The spec's third hard filter, the maximum travel time to work, isn't asked yet: it needs to know where the family works (a question for the interview with the cluster). The app doesn't collect what it can't use.
 
-The tests (`matching/engine.test.ts`) include the worked example from the cluster's working paper: family A scores settlement A 67.1 and B 70.3, and C (64.1) is filtered out because its education score 62 is below the family's threshold of 65.
+The tests (`matching/engine.test.ts`) include the worked example from the cluster's working paper: family A scores settlement A 67.1 and B 70.3, and C (64.1) is filtered out because its education score 62 is below the family's threshold of 65. They also check that a settlement's weakest domain is never a reason.
 
 ### Data
 
@@ -131,7 +133,9 @@ The tests (`matching/engine.test.ts`) include the worked example from the cluste
 | `councils` | `id`, `name`, `type` (`city`, `localCouncil` or `regionalCouncil`) |
 | `settlements` | `id`, `name`, `councilId`, `type` (city, local council, community settlement, moshav, kibbutz), `housingTypes` on offer, and `scores`: one 0–100 score per domain |
 
-Data is never trusted as it arrives: `parseSettlementData` (`domain/settlements.ts`) refuses data without a source and date, and leaves out any council or settlement with a missing or invalid field. A test checks that the demo file has no invalid records. To switch to real data, change only `services/settlementService.ts` so it fetches from the API, keeping the same shape.
+Data is never trusted as it arrives: `parseSettlementData` (`domain/settlements.ts`) refuses data without a source and a real update date, leaves out any council or settlement with a missing or invalid field, and keeps only the first record when an id repeats. If no valid settlement is left, the page says there's no data instead of blaming the family's filters. A test checks that the demo file has no invalid records. To switch to real data, change only `services/settlementService.ts` so it fetches from the API, keeping the same shape.
+
+**How the demo scores are made.** `npm run demo-data` (`scripts/generate-demo-scores.mjs`) sets every score to a number from 60 to 80, computed from the settlement's id and the domain name: it looks random but is always the same. There's deliberately no pattern by settlement type, size or community, and the band is narrow, so no real place is made to look weak by invented numbers. Never edit the demo scores by hand.
 
 ## Working together
 
@@ -139,7 +143,7 @@ Data is never trusted as it arrives: `parseSettlementData` (`domain/settlements.
 - First time: `git switch main`, `git pull`, `git switch -c <YourName>`, `git push -u origin <YourName>`. After that, just `git switch <YourName>`.
 - To get your teammates' merged work: `git switch <YourName>`, then `git merge main`.
 - Run `npm run lint`, `npm test` and `npm run build` before you push. The build fails on type errors.
-- When your work is ready, open a pull request from your branch into `main`.
+- When your work is ready, open a pull request from your branch into `main`. Work reaches `main` only through a pull request that a teammate reviews and merges.
 
 ## Standards
 

@@ -1,126 +1,482 @@
 {
   "layer": {
-    "source": "נתוני הדגמה של צוות B10: שמות יישובים אמיתיים, ציונים סינתטיים",
+    "source": "נתוני הדגמה של צוות B10: שמות יישובים אמיתיים, ציונים אקראיים בטווח 60–80",
     "updatedAt": "2026-11-30",
     "synthetic": true
   },
   "councils": [
-    { "id": "kiryat-shmona", "name": "קריית שמונה", "type": "city" },
-    { "id": "safed", "name": "צפת", "type": "city" },
-    { "id": "katzrin", "name": "קצרין", "type": "localCouncil" },
-    { "id": "rosh-pinna", "name": "ראש פינה", "type": "localCouncil" },
-    { "id": "hatzor-haglilit", "name": "חצור הגלילית", "type": "localCouncil" },
-    { "id": "metula", "name": "מטולה", "type": "localCouncil" },
-    { "id": "yesud-hamaala", "name": "יסוד המעלה", "type": "localCouncil" },
-    { "id": "upper-galilee", "name": "מועצה אזורית הגליל העליון", "type": "regionalCouncil" },
-    { "id": "golan", "name": "מועצה אזורית גולן", "type": "regionalCouncil" },
-    { "id": "merom-hagalil", "name": "מועצה אזורית מרום הגליל", "type": "regionalCouncil" }
+    {
+      "id": "kiryat-shmona",
+      "name": "קריית שמונה",
+      "type": "city"
+    },
+    {
+      "id": "safed",
+      "name": "צפת",
+      "type": "city"
+    },
+    {
+      "id": "katzrin",
+      "name": "קצרין",
+      "type": "localCouncil"
+    },
+    {
+      "id": "rosh-pinna",
+      "name": "ראש פינה",
+      "type": "localCouncil"
+    },
+    {
+      "id": "hatzor-haglilit",
+      "name": "חצור הגלילית",
+      "type": "localCouncil"
+    },
+    {
+      "id": "metula",
+      "name": "מטולה",
+      "type": "localCouncil"
+    },
+    {
+      "id": "yesud-hamaala",
+      "name": "יסוד המעלה",
+      "type": "localCouncil"
+    },
+    {
+      "id": "upper-galilee",
+      "name": "מועצה אזורית הגליל העליון",
+      "type": "regionalCouncil"
+    },
+    {
+      "id": "golan",
+      "name": "מועצה אזורית גולן",
+      "type": "regionalCouncil"
+    },
+    {
+      "id": "merom-hagalil",
+      "name": "מועצה אזורית מרום הגליל",
+      "type": "regionalCouncil"
+    }
   ],
   "settlements": [
     {
-      "id": "kiryat-shmona", "name": "קריית שמונה", "councilId": "kiryat-shmona", "type": "city",
-      "housingTypes": ["apartment", "rental"],
-      "scores": { "community": 55, "education": 62, "housing": 74, "nature": 58, "employment": 70, "health": 78, "transport": 76, "culture": 72 }
+      "id": "kiryat-shmona",
+      "name": "קריית שמונה",
+      "councilId": "kiryat-shmona",
+      "type": "city",
+      "housingTypes": [
+        "apartment",
+        "rental"
+      ],
+      "scores": {
+        "community": 79,
+        "education": 80,
+        "housing": 63,
+        "nature": 75,
+        "employment": 78,
+        "health": 69,
+        "transport": 75,
+        "culture": 61
+      }
     },
     {
-      "id": "safed", "name": "צפת", "councilId": "safed", "type": "city",
-      "housingTypes": ["apartment", "rental"],
-      "scores": { "community": 60, "education": 58, "housing": 70, "nature": 66, "employment": 64, "health": 80, "transport": 68, "culture": 82 }
+      "id": "safed",
+      "name": "צפת",
+      "councilId": "safed",
+      "type": "city",
+      "housingTypes": [
+        "apartment",
+        "rental"
+      ],
+      "scores": {
+        "community": 63,
+        "education": 75,
+        "housing": 75,
+        "nature": 73,
+        "employment": 80,
+        "health": 65,
+        "transport": 77,
+        "culture": 70
+      }
     },
     {
-      "id": "katzrin", "name": "קצרין", "councilId": "katzrin", "type": "localCouncil",
-      "housingTypes": ["apartment", "rental", "selfBuild"],
-      "scores": { "community": 68, "education": 70, "housing": 66, "nature": 80, "employment": 58, "health": 64, "transport": 52, "culture": 66 }
+      "id": "katzrin",
+      "name": "קצרין",
+      "councilId": "katzrin",
+      "type": "localCouncil",
+      "housingTypes": [
+        "apartment",
+        "rental",
+        "selfBuild"
+      ],
+      "scores": {
+        "community": 77,
+        "education": 67,
+        "housing": 78,
+        "nature": 74,
+        "employment": 72,
+        "health": 75,
+        "transport": 67,
+        "culture": 70
+      }
     },
     {
-      "id": "rosh-pinna", "name": "ראש פינה", "councilId": "rosh-pinna", "type": "localCouncil",
-      "housingTypes": ["selfBuild", "rental"],
-      "scores": { "community": 72, "education": 74, "housing": 48, "nature": 84, "employment": 62, "health": 70, "transport": 64, "culture": 74 }
+      "id": "rosh-pinna",
+      "name": "ראש פינה",
+      "councilId": "rosh-pinna",
+      "type": "localCouncil",
+      "housingTypes": [
+        "selfBuild",
+        "rental"
+      ],
+      "scores": {
+        "community": 73,
+        "education": 73,
+        "housing": 73,
+        "nature": 73,
+        "employment": 74,
+        "health": 79,
+        "transport": 68,
+        "culture": 80
+      }
     },
     {
-      "id": "hatzor-haglilit", "name": "חצור הגלילית", "councilId": "hatzor-haglilit", "type": "localCouncil",
-      "housingTypes": ["apartment", "rental"],
-      "scores": { "community": 62, "education": 60, "housing": 78, "nature": 64, "employment": 60, "health": 68, "transport": 66, "culture": 54 }
+      "id": "hatzor-haglilit",
+      "name": "חצור הגלילית",
+      "councilId": "hatzor-haglilit",
+      "type": "localCouncil",
+      "housingTypes": [
+        "apartment",
+        "rental"
+      ],
+      "scores": {
+        "community": 74,
+        "education": 69,
+        "housing": 66,
+        "nature": 78,
+        "employment": 71,
+        "health": 78,
+        "transport": 60,
+        "culture": 70
+      }
     },
     {
-      "id": "metula", "name": "מטולה", "councilId": "metula", "type": "localCouncil",
-      "housingTypes": ["selfBuild", "rental"],
-      "scores": { "community": 78, "education": 64, "housing": 56, "nature": 86, "employment": 46, "health": 50, "transport": 40, "culture": 58 }
+      "id": "metula",
+      "name": "מטולה",
+      "councilId": "metula",
+      "type": "localCouncil",
+      "housingTypes": [
+        "selfBuild",
+        "rental"
+      ],
+      "scores": {
+        "community": 65,
+        "education": 70,
+        "housing": 79,
+        "nature": 80,
+        "employment": 79,
+        "health": 75,
+        "transport": 68,
+        "culture": 70
+      }
     },
     {
-      "id": "yesud-hamaala", "name": "יסוד המעלה", "councilId": "yesud-hamaala", "type": "localCouncil",
-      "housingTypes": ["selfBuild", "rental"],
-      "scores": { "community": 76, "education": 62, "housing": 62, "nature": 82, "employment": 52, "health": 52, "transport": 48, "culture": 50 }
+      "id": "yesud-hamaala",
+      "name": "יסוד המעלה",
+      "councilId": "yesud-hamaala",
+      "type": "localCouncil",
+      "housingTypes": [
+        "selfBuild",
+        "rental"
+      ],
+      "scores": {
+        "community": 77,
+        "education": 70,
+        "housing": 71,
+        "nature": 69,
+        "employment": 69,
+        "health": 74,
+        "transport": 71,
+        "culture": 64
+      }
     },
     {
-      "id": "kfar-blum", "name": "כפר בלום", "councilId": "upper-galilee", "type": "kibbutz",
-      "housingTypes": ["rental", "selfBuild"],
-      "scores": { "community": 86, "education": 72, "housing": 52, "nature": 84, "employment": 56, "health": 54, "transport": 46, "culture": 70 }
+      "id": "kfar-blum",
+      "name": "כפר בלום",
+      "councilId": "upper-galilee",
+      "type": "kibbutz",
+      "housingTypes": [
+        "rental",
+        "selfBuild"
+      ],
+      "scores": {
+        "community": 67,
+        "education": 78,
+        "housing": 77,
+        "nature": 80,
+        "employment": 78,
+        "health": 62,
+        "transport": 79,
+        "culture": 61
+      }
     },
     {
-      "id": "kfar-giladi", "name": "כפר גלעדי", "councilId": "upper-galilee", "type": "kibbutz",
-      "housingTypes": ["rental", "selfBuild"],
-      "scores": { "community": 84, "education": 70, "housing": 50, "nature": 82, "employment": 58, "health": 60, "transport": 54, "culture": 62 }
+      "id": "kfar-giladi",
+      "name": "כפר גלעדי",
+      "councilId": "upper-galilee",
+      "type": "kibbutz",
+      "housingTypes": [
+        "rental",
+        "selfBuild"
+      ],
+      "scores": {
+        "community": 79,
+        "education": 61,
+        "housing": 80,
+        "nature": 64,
+        "employment": 73,
+        "health": 62,
+        "transport": 75,
+        "culture": 65
+      }
     },
     {
-      "id": "maayan-baruch", "name": "מעיין ברוך", "councilId": "upper-galilee", "type": "kibbutz",
-      "housingTypes": ["rental", "selfBuild"],
-      "scores": { "community": 88, "education": 68, "housing": 46, "nature": 88, "employment": 50, "health": 50, "transport": 42, "culture": 56 }
+      "id": "maayan-baruch",
+      "name": "מעיין ברוך",
+      "councilId": "upper-galilee",
+      "type": "kibbutz",
+      "housingTypes": [
+        "rental",
+        "selfBuild"
+      ],
+      "scores": {
+        "community": 61,
+        "education": 66,
+        "housing": 65,
+        "nature": 78,
+        "employment": 72,
+        "health": 78,
+        "transport": 64,
+        "culture": 80
+      }
     },
     {
-      "id": "dafna", "name": "דפנה", "councilId": "upper-galilee", "type": "kibbutz",
-      "housingTypes": ["rental", "selfBuild"],
-      "scores": { "community": 85, "education": 70, "housing": 48, "nature": 86, "employment": 52, "health": 52, "transport": 44, "culture": 58 }
+      "id": "dafna",
+      "name": "דפנה",
+      "councilId": "upper-galilee",
+      "type": "kibbutz",
+      "housingTypes": [
+        "rental",
+        "selfBuild"
+      ],
+      "scores": {
+        "community": 70,
+        "education": 67,
+        "housing": 68,
+        "nature": 69,
+        "employment": 72,
+        "health": 77,
+        "transport": 77,
+        "culture": 61
+      }
     },
     {
-      "id": "ramot-naftali", "name": "רמות נפתלי", "councilId": "upper-galilee", "type": "moshav",
-      "housingTypes": ["selfBuild", "rental"],
-      "scores": { "community": 74, "education": 62, "housing": 60, "nature": 88, "employment": 44, "health": 46, "transport": 36, "culture": 46 }
+      "id": "ramot-naftali",
+      "name": "רמות נפתלי",
+      "councilId": "upper-galilee",
+      "type": "moshav",
+      "housingTypes": [
+        "selfBuild",
+        "rental"
+      ],
+      "scores": {
+        "community": 62,
+        "education": 63,
+        "housing": 71,
+        "nature": 72,
+        "employment": 78,
+        "health": 71,
+        "transport": 60,
+        "culture": 63
+      }
     },
     {
-      "id": "shear-yashuv", "name": "שאר ישוב", "councilId": "upper-galilee", "type": "moshav",
-      "housingTypes": ["selfBuild", "rental"],
-      "scores": { "community": 76, "education": 66, "housing": 58, "nature": 86, "employment": 54, "health": 56, "transport": 48, "culture": 52 }
+      "id": "shear-yashuv",
+      "name": "שאר ישוב",
+      "councilId": "upper-galilee",
+      "type": "moshav",
+      "housingTypes": [
+        "selfBuild",
+        "rental"
+      ],
+      "scores": {
+        "community": 62,
+        "education": 69,
+        "housing": 79,
+        "nature": 70,
+        "employment": 72,
+        "health": 63,
+        "transport": 68,
+        "culture": 78
+      }
     },
     {
-      "id": "merom-golan", "name": "מרום גולן", "councilId": "golan", "type": "kibbutz",
-      "housingTypes": ["rental", "selfBuild"],
-      "scores": { "community": 86, "education": 64, "housing": 50, "nature": 92, "employment": 46, "health": 42, "transport": 34, "culture": 52 }
+      "id": "merom-golan",
+      "name": "מרום גולן",
+      "councilId": "golan",
+      "type": "kibbutz",
+      "housingTypes": [
+        "rental",
+        "selfBuild"
+      ],
+      "scores": {
+        "community": 65,
+        "education": 76,
+        "housing": 60,
+        "nature": 72,
+        "employment": 66,
+        "health": 61,
+        "transport": 66,
+        "culture": 66
+      }
     },
     {
-      "id": "ein-zivan", "name": "עין זיוון", "councilId": "golan", "type": "kibbutz",
-      "housingTypes": ["rental", "selfBuild"],
-      "scores": { "community": 84, "education": 62, "housing": 52, "nature": 92, "employment": 44, "health": 42, "transport": 34, "culture": 50 }
+      "id": "ein-zivan",
+      "name": "עין זיוון",
+      "councilId": "golan",
+      "type": "kibbutz",
+      "housingTypes": [
+        "rental",
+        "selfBuild"
+      ],
+      "scores": {
+        "community": 73,
+        "education": 60,
+        "housing": 74,
+        "nature": 66,
+        "employment": 80,
+        "health": 74,
+        "transport": 70,
+        "culture": 72
+      }
     },
     {
-      "id": "hispin", "name": "חספין", "councilId": "golan", "type": "community",
-      "housingTypes": ["selfBuild", "rental"],
-      "scores": { "community": 88, "education": 76, "housing": 56, "nature": 86, "employment": 42, "health": 46, "transport": 38, "culture": 48 }
+      "id": "hispin",
+      "name": "חספין",
+      "councilId": "golan",
+      "type": "community",
+      "housingTypes": [
+        "selfBuild",
+        "rental"
+      ],
+      "scores": {
+        "community": 71,
+        "education": 61,
+        "housing": 61,
+        "nature": 66,
+        "employment": 77,
+        "health": 63,
+        "transport": 72,
+        "culture": 73
+      }
     },
     {
-      "id": "ramot-golan", "name": "רמות", "councilId": "golan", "type": "moshav",
-      "housingTypes": ["selfBuild", "rental"],
-      "scores": { "community": 72, "education": 64, "housing": 54, "nature": 90, "employment": 50, "health": 52, "transport": 44, "culture": 56 }
+      "id": "ramot-golan",
+      "name": "רמות",
+      "councilId": "golan",
+      "type": "moshav",
+      "housingTypes": [
+        "selfBuild",
+        "rental"
+      ],
+      "scores": {
+        "community": 68,
+        "education": 76,
+        "housing": 75,
+        "nature": 61,
+        "employment": 73,
+        "health": 73,
+        "transport": 72,
+        "culture": 62
+      }
     },
     {
-      "id": "afik", "name": "אפיק", "councilId": "golan", "type": "kibbutz",
-      "housingTypes": ["rental", "selfBuild"],
-      "scores": { "community": 80, "education": 62, "housing": 58, "nature": 88, "employment": 46, "health": 48, "transport": 40, "culture": 50 }
+      "id": "afik",
+      "name": "אפיק",
+      "councilId": "golan",
+      "type": "kibbutz",
+      "housingTypes": [
+        "rental",
+        "selfBuild"
+      ],
+      "scores": {
+        "community": 65,
+        "education": 74,
+        "housing": 69,
+        "nature": 71,
+        "employment": 78,
+        "health": 70,
+        "transport": 69,
+        "culture": 74
+      }
     },
     {
-      "id": "amirim", "name": "עמירים", "councilId": "merom-hagalil", "type": "moshav",
-      "housingTypes": ["selfBuild", "rental"],
-      "scores": { "community": 78, "education": 60, "housing": 52, "nature": 90, "employment": 40, "health": 46, "transport": 38, "culture": 60 }
+      "id": "amirim",
+      "name": "עמירים",
+      "councilId": "merom-hagalil",
+      "type": "moshav",
+      "housingTypes": [
+        "selfBuild",
+        "rental"
+      ],
+      "scores": {
+        "community": 70,
+        "education": 62,
+        "housing": 75,
+        "nature": 77,
+        "employment": 68,
+        "health": 60,
+        "transport": 69,
+        "culture": 77
+      }
     },
     {
-      "id": "dalton", "name": "דלתון", "councilId": "merom-hagalil", "type": "moshav",
-      "housingTypes": ["selfBuild", "rental"],
-      "scores": { "community": 70, "education": 66, "housing": 62, "nature": 80, "employment": 58, "health": 58, "transport": 50, "culture": 48 }
+      "id": "dalton",
+      "name": "דלתון",
+      "councilId": "merom-hagalil",
+      "type": "moshav",
+      "housingTypes": [
+        "selfBuild",
+        "rental"
+      ],
+      "scores": {
+        "community": 74,
+        "education": 80,
+        "housing": 79,
+        "nature": 75,
+        "employment": 63,
+        "health": 69,
+        "transport": 71,
+        "culture": 77
+      }
     },
     {
-      "id": "kerem-ben-zimra", "name": "כרם בן זמרה", "councilId": "merom-hagalil", "type": "moshav",
-      "housingTypes": ["selfBuild", "rental"],
-      "scores": { "community": 74, "education": 62, "housing": 58, "nature": 84, "employment": 46, "health": 50, "transport": 42, "culture": 46 }
+      "id": "kerem-ben-zimra",
+      "name": "כרם בן זמרה",
+      "councilId": "merom-hagalil",
+      "type": "moshav",
+      "housingTypes": [
+        "selfBuild",
+        "rental"
+      ],
+      "scores": {
+        "community": 71,
+        "education": 67,
+        "housing": 72,
+        "nature": 71,
+        "employment": 76,
+        "health": 60,
+        "transport": 78,
+        "culture": 69
+      }
     }
   ]
 }

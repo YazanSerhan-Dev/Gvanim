@@ -1,20 +1,20 @@
 import { DOMAINS } from '../domain/domains'
 import type { DomainId } from '../domain/domains'
 import type { FamilyProfile } from '../domain/profile'
-import type { Settlement } from '../domain/settlements'
+import { averageScores } from '../domain/settlements'
+import type { DomainScores, Settlement } from '../domain/settlements'
 import { weightShares } from '../domain/weights'
 
 // The match engine (project spec, "match engine"). Pure calculations: no React, no data loading,
 // so it can be tested on its own and later moved to a server without changes.
 //
 // For one family and one settlement:
-//   1. Filter: drop the settlement if it fails a hard filter or a must-have threshold, and say why.
-//   2. Score:  Σ (domain share × settlement's domain score). The shares add up to 1, so this is exactly
-//              the spec's Σ(weight × score) ÷ Σ(weights), a number from 0 to 100.
-//   3. Explain: how many points each domain added. The biggest ones are the "why here" reasons.
-//
-// Not applied yet: the maximum travel time to work. It needs to know where the family works,
-// which the questionnaire doesn't ask yet (an open question for the interview with the cluster).
+//   1. Filter:  drop the settlement if it fails a hard filter or a must-have threshold, and say why.
+//   2. Score:   Σ (domain share × settlement's domain score). The shares add up to 1, so this is exactly
+//               the spec's Σ(weight × score) ÷ Σ(weights), a number from 0 to 100.
+//   3. Explain: the "why here" strengths are the domains the family cares about where the settlement is
+//               ABOVE the cluster average, ranked by share × (score − average). A domain where the settlement
+//               is weak is never given as a reason to come, however much the family cares about it.
 
 // Why a settlement was filtered out
 export type FilterReason =
@@ -28,11 +28,20 @@ export interface Contribution {
   points: number
 }
 
+// A domain where the settlement is above the cluster average, and how much that matters to this family
+export interface Strength {
+  domain: DomainId
+  score: number // the settlement's score in this domain
+  average: number // the cluster average in this domain
+  advantage: number // share × (score − average): above 0, bigger = a better reason
+}
+
 export interface MatchResult {
   settlement: Settlement
   score: number // 0–100
-  contributions: Contribution[] // biggest first
-  reasons: FilterReason[] // empty = the settlement passed every filter
+  contributions: Contribution[] // biggest first: what the score is made of
+  strengths: Strength[] // biggest advantage first: the "why here" reasons
+  filterReasons: FilterReason[] // empty = the settlement passed every filter
 }
 
 export interface MatchOutcome {
@@ -63,7 +72,8 @@ export function filterReasons(profile: FamilyProfile, settlement: Settlement): F
   return reasons
 }
 
-export function matchSettlement(profile: FamilyProfile, settlement: Settlement): MatchResult {
+// averages: the cluster average per domain (from averageScores), the baseline for the strengths
+export function matchSettlement(profile: FamilyProfile, settlement: Settlement, averages: DomainScores): MatchResult {
   const shares = weightShares(profile.weights)
 
   const contributions: Contribution[] = DOMAINS.map((domain) => ({
@@ -73,7 +83,16 @@ export function matchSettlement(profile: FamilyProfile, settlement: Settlement):
   const score = contributions.reduce((sum, contribution) => sum + contribution.points, 0)
   contributions.sort((a, b) => b.points - a.points)
 
-  return { settlement, score, contributions, reasons: filterReasons(profile, settlement) }
+  const strengths: Strength[] = DOMAINS.map((domain) => ({
+    domain: domain.id,
+    score: settlement.scores[domain.id],
+    average: averages[domain.id],
+    advantage: shares[domain.id] * (settlement.scores[domain.id] - averages[domain.id]),
+  }))
+    .filter((strength) => strength.advantage > 0) // above average AND the family gives the domain some weight
+    .sort((a, b) => b.advantage - a.advantage)
+
+  return { settlement, score, contributions, strengths, filterReasons: filterReasons(profile, settlement) }
 }
 
 // Best score first. Equal scores are ordered by name, so the list never jumps around between visits.
@@ -82,17 +101,16 @@ function byScore(a: MatchResult, b: MatchResult): number {
 }
 
 export function matchSettlements(profile: FamilyProfile, settlements: Settlement[]): MatchOutcome {
-  const results = settlements.map((settlement) => matchSettlement(profile, settlement))
+  // The baseline is the whole cluster, not only the settlements that pass the family's filters
+  const averages = averageScores(settlements)
+  const results = settlements.map((settlement) => matchSettlement(profile, settlement, averages))
   return {
-    matches: results.filter((result) => result.reasons.length === 0).sort(byScore),
-    filteredOut: results.filter((result) => result.reasons.length > 0).sort(byScore),
+    matches: results.filter((result) => result.filterReasons.length === 0).sort(byScore),
+    filteredOut: results.filter((result) => result.filterReasons.length > 0).sort(byScore),
   }
 }
 
-// The "why here" reasons: the domains that added the most points (only ones that added any)
-export function topReasons(result: MatchResult, count = 3): DomainId[] {
-  return result.contributions
-    .filter((contribution) => contribution.points > 0)
-    .slice(0, count)
-    .map((contribution) => contribution.domain)
+// The "why here" reasons to show: the biggest strengths
+export function whyHere(result: MatchResult, count = 3): Strength[] {
+  return result.strengths.slice(0, count)
 }

@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import DomainChip from '../components/DomainChip'
 import type { Council } from '../domain/settlements'
 import { texts } from '../texts'
-import { topReasons } from './engine'
+import { whyHere } from './engine'
 import type { MatchResult } from './engine'
 
 interface MatchCardProps {
@@ -11,10 +11,11 @@ interface MatchCardProps {
   council: Council | undefined
 }
 
-// One settlement in the ranked list: its match score and the domains that made it a match
+// One settlement in the ranked list: its match score and why it's a match, with the numbers behind it
 export default function MatchCard({ result, rank, council }: MatchCardProps) {
   const t = texts.match
   const { settlement } = result
+  const strengths = whyHere(result)
 
   return (
     <li className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -33,21 +34,30 @@ export default function MatchCard({ result, rank, council }: MatchCardProps) {
             {council && ` · ${council.name}`}
           </p>
         </div>
+        {/* A weighted average of 0–100 scores, not a percentage */}
         <div className="text-end">
           <p className="text-xs text-slate-600">{t.score}</p>
-          <p className="text-2xl font-bold text-blue-900">{Math.round(result.score)}%</p>
+          <p className="text-2xl font-bold text-blue-900">{Math.round(result.score)}</p>
+          <p className="text-xs text-slate-600">{t.scoreOutOf}</p>
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      <div className="mt-3">
         <span className="text-sm text-slate-600">{t.reasonsLabel}:</span>
-        <ul className="flex flex-wrap gap-2">
-          {topReasons(result).map((domainId) => (
-            <li key={domainId}>
-              <DomainChip domainId={domainId} />
-            </li>
-          ))}
-        </ul>
+        {strengths.length > 0 ? (
+          <ul className="mt-1 flex flex-wrap gap-2">
+            {strengths.map((strength) => (
+              <li key={strength.domain}>
+                <DomainChip
+                  domainId={strength.domain}
+                  detail={t.strengthDetail(Math.round(strength.score), Math.round(strength.average))}
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-1 text-sm text-slate-600">{t.noStrengths}</p>
+        )}
       </div>
 
       <Link

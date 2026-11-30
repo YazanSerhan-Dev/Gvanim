@@ -2,7 +2,7 @@ import { DOMAINS } from './domains'
 import type { DomainId } from './domains'
 import { HOUSING_TYPES, SETTLEMENT_TYPES } from './filters'
 import type { HousingType, SettlementType } from './filters'
-import { isScore } from './profile'
+import { isScore } from './scores'
 
 // The settlement data the match engine works on. Today it comes from a demo file;
 // later from the cluster's regional GIS through an API, in this same shape.
@@ -49,9 +49,13 @@ function isRecord(value: unknown): value is RawRecord {
   return typeof value === 'object' && value !== null
 }
 
+function isDate(value: unknown): value is string {
+  return typeof value === 'string' && !Number.isNaN(Date.parse(value))
+}
+
 function parseLayer(raw: unknown): DataLayer {
-  if (!isRecord(raw) || typeof raw.source !== 'string' || typeof raw.updatedAt !== 'string') {
-    // Without a source and a date we can't show the data honestly, so refuse it
+  if (!isRecord(raw) || typeof raw.source !== 'string' || !isDate(raw.updatedAt)) {
+    // Without a source and a real update date we can't show the data honestly, so refuse it
     throw new Error('Settlement data has no valid "layer" (source and update date)')
   }
   return { source: raw.source, updatedAt: raw.updatedAt, synthetic: raw.synthetic !== false }
@@ -83,19 +87,40 @@ function parseSettlement(raw: unknown, councilIds: Set<string>): Settlement | nu
   return { id: raw.id, name: raw.name, councilId: raw.councilId, type: raw.type as SettlementType, housingTypes, scores }
 }
 
+// Keeps the first record for each id. A repeated id would break links (/settlements/:id) and React's list keys.
+function withoutDuplicates<T extends { id: string }>(records: T[]): T[] {
+  const seen = new Set<string>()
+  return records.filter((record) => {
+    if (seen.has(record.id)) return false
+    seen.add(record.id)
+    return true
+  })
+}
+
 // Checks data from a file or an API and keeps only valid records.
-// Throws if the data has no source and date. Invalid councils and settlements are left out.
+// Throws if the data has no source and date. Invalid or repeated councils and settlements are left out.
 export function parseSettlementData(raw: unknown): SettlementData {
   if (!isRecord(raw)) throw new Error('Settlement data is not an object')
 
   const layer = parseLayer(raw.layer)
   const rawCouncils = Array.isArray(raw.councils) ? raw.councils : []
-  const councils = rawCouncils.map(parseCouncil).filter((council) => council !== null)
+  const councils = withoutDuplicates(rawCouncils.map(parseCouncil).filter((council) => council !== null))
   const councilIds = new Set(councils.map((council) => council.id))
   const rawSettlements = Array.isArray(raw.settlements) ? raw.settlements : []
-  const settlements = rawSettlements
-    .map((settlement) => parseSettlement(settlement, councilIds))
-    .filter((settlement) => settlement !== null)
+  const settlements = withoutDuplicates(
+    rawSettlements.map((settlement) => parseSettlement(settlement, councilIds)).filter((settlement) => settlement !== null),
+  )
 
   return { layer, councils, settlements }
+}
+
+// The cluster average of every domain: the baseline for "why here" (a settlement's strengths are where it's
+// above this average, like the working paper's map). Every settlement counts once, whatever its size.
+export function averageScores(settlements: Settlement[]): DomainScores {
+  const averages = {} as DomainScores
+  for (const domain of DOMAINS) {
+    const total = settlements.reduce((sum, settlement) => sum + settlement.scores[domain.id], 0)
+    averages[domain.id] = settlements.length === 0 ? 0 : total / settlements.length
+  }
+  return averages
 }

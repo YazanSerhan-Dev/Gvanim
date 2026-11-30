@@ -20,7 +20,8 @@ describe('parseProfile', () => {
     expect(profile.weights.education).toBe(40)
     expect(profile.weights.housing).toBe(DEFAULT_WEIGHT)
     expect(profile.thresholds).toEqual({ nature: 70 })
-    expect(profile.filters).toEqual({ settlementTypes: ['city'], housingTypes: [], maxTravelMinutes: null })
+    // maxTravelMinutes is a field from an older version: it's ignored, not kept
+    expect(profile.filters).toEqual({ settlementTypes: ['city'], housingTypes: [] })
   })
 
   it('returns an empty profile for data that is not an object', () => {

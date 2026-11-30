@@ -1,5 +1,5 @@
 import ChoiceChip from '../components/ChoiceChip'
-import { HOUSING_TYPES, SETTLEMENT_TYPES, TRAVEL_TIME_OPTIONS } from '../domain/filters'
+import { HOUSING_TYPES, SETTLEMENT_TYPES } from '../domain/filters'
 import { TRACKS } from '../domain/tracks'
 import { texts } from '../texts'
 import { useProfile } from '../store/ProfileContext'
@@ -54,22 +54,6 @@ export default function StepIntro() {
               label={texts.housingTypes[type]}
               checked={profile.filters.housingTypes.includes(type)}
               onChange={() => dispatch({ type: 'toggleHousingType', housingType: type })}
-            />
-          ))}
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend className="mb-3 font-bold">{t.maxTravel}</legend>
-        <div className="flex flex-wrap gap-2">
-          {TRAVEL_TIME_OPTIONS.map((minutes) => (
-            <ChoiceChip
-              key={minutes ?? 'any'}
-              type="radio"
-              name="maxTravel"
-              label={minutes === null ? t.anyTravel : t.minutes(minutes)}
-              checked={profile.filters.maxTravelMinutes === minutes}
-              onChange={() => dispatch({ type: 'setMaxTravelMinutes', minutes })}
             />
           ))}
         </div>
