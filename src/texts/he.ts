@@ -40,6 +40,7 @@ const housingTypes: Record<HousingType, string> = {
 
 export const he = {
   appName: 'גוונים',
+  appTitle: 'גוונים – מצפן המגורים של הגליל המזרחי',
   domains,
   tracks,
   settlementTypes,
@@ -68,6 +69,7 @@ export const he = {
 
   questionnaire: {
     stepOf: (step: number, total: number) => `שלב ${step} מתוך ${total}`,
+    progressLabel: 'התקדמות בשאלון',
     intro: {
       title: 'בואו נכיר',
       subtitle: 'מי אתם, ומה חייב להיות במקום הבא שלכם?',

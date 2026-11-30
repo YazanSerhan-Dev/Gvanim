@@ -67,7 +67,8 @@ src/
   index.css             Tailwind and the font
   pages/                one short file per route; the only place that combines features
   profile/              Interface 1, "the family's colour": the questionnaire and the family profile store
-  components/           shared UI: Layout, Header, Footer, Logo, ChoiceChip, PagePlaceholder
+  components/           shared UI: Layout, Header, Footer, Logo, ChoiceChip, PagePlaceholder, usePageTitle
+  assets/fonts/         the Rubik font (Hebrew, Latin, Arabic), served from this site
   domain/               the data model: domains and colours, tracks, filter types, the FamilyProfile type
   texts/                all interface text (he.ts). A new language is one new file
   services/             the only code that loads or saves data (today: the profile in sessionStorage)
@@ -94,6 +95,18 @@ The questionnaire's answers are needed on several pages, so they live in one pla
 - Pull before you start: `git pull`.
 - Work on a branch per feature (`git switch -c questionnaire`), open a pull request, and have one teammate review it before merging.
 - Run `npm run build` before you push. It fails on type errors.
+
+## Standards
+
+Gvanim is built to be a real public website:
+
+- **Accessibility:** Israeli standard IS 5568 (WCAG 2.0 AA): keyboard and screen-reader support, real form controls, a unique title per page, visible focus.
+- **Privacy:** anonymous by default, and no requests to third-party servers. The questionnaire's answers stay in the browser's `sessionStorage` and are deleted when the tab closes. The font is served from this site.
+- **Honest data:** demo data is always labelled, and every data layer shows its source and update date.
+
+## Credits
+
+- [Rubik](https://github.com/googlefonts/rubik) font by The Rubik Project Authors, SIL Open Font License 1.1 (`src/assets/fonts/OFL.txt`), files from [Fontsource](https://fontsource.org).
 
 ## AI usage
 

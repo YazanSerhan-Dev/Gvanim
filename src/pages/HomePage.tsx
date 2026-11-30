@@ -1,9 +1,12 @@
 import { Link } from 'react-router'
+import { usePageTitle } from '../components/usePageTitle'
 import { DOMAINS } from '../domain/domains'
 import { TRACKS } from '../domain/tracks'
 import { texts } from '../texts'
 
 export default function HomePage() {
+  usePageTitle()
+
   return (
     <div className="space-y-12">
       <section className="text-center">

@@ -22,6 +22,16 @@ Colour-coded residence-matching web app for the Eastern Galilee cluster and the 
 - Domain colours come only from `src/domain/domains.ts`. Always show a domain's name next to its colour.
 - To add a page: create `src/pages/NamePage.tsx`, add a `<Route>` in `App.tsx`, and a link in `Header.tsx` if it belongs in the nav. Update the Screens table in `README.md`.
 
+## Quality bar: this will be a real public website
+
+Real families will use Gvanim to decide where to live, under the cluster's name. Every feature must meet:
+
+- **Accessibility, Israeli standard IS 5568 (WCAG 2.0 AA).** Use real form elements: one choice from several is a radio group, several choices are checkboxes (`components/ChoiceChip.tsx` does both), sliders are `<input type="range">` with a `<label>`. Never a clickable `<div>`. Every page calls `usePageTitle(...)`. When content changes without a page change (like a questionnaire step), move focus to its heading. Keep a visible focus ring. Body text on light backgrounds is `slate-600` or darker.
+- **Privacy, Israeli Privacy Protection Law.** Anonymous by default, collect only what a feature needs, explicit consent before anything leaves the device. No requests to third-party servers (fonts, CDNs, analytics) without consent: serve assets from this site, like the Rubik font in `src/assets/fonts/`.
+- **Honest data.** Synthetic or demo data is always labelled as such. Every data layer shows its source and update date.
+- **Correctness.** The match engine gets automated tests (Vitest, to be added with the engine).
+- **Real-world use.** Works on a phone and a slow connection, with loading, empty and error states on every screen that shows data.
+
 ## Structure and flexibility rules
 
 The project will change a lot (real GIS data, a backend, questionnaire changes, Arabic/English), so each kind of change must touch one place.

@@ -13,11 +13,6 @@ export default function StepThresholds() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold text-blue-950">{t.title}</h1>
-        <p className="mt-2 text-slate-600">{t.subtitle}</p>
-      </div>
-
       {importantDomains.length === 0 && <p className="rounded-xl bg-amber-50 p-4 text-amber-900">{t.noneImportant}</p>}
 
       <div className="space-y-4">
