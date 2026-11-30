@@ -36,3 +36,9 @@
 @theme {
   --font-sans: "Rubik", system-ui, sans-serif;
 }
+
+/* Headings get focus from code on page and step changes (tabindex="-1"), only so screen readers announce them.
+   They aren't interactive, so they don't need a focus ring. */
+h1[tabindex="-1"]:focus {
+  outline: none;
+}

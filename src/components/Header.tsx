@@ -17,7 +17,7 @@ export default function Header() {
           {texts.appName}
           <Logo />
         </Link>
-        <nav>
+        <nav aria-label={texts.nav.label}>
           <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
             {links.map((link) => (
               <li key={link.to}>

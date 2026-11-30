@@ -6,7 +6,7 @@ Guiding principle: **match, not rank**. There is no good or bad settlement, only
 
 Team B10 project for Advanced Web Technologies (61776), Braude, winter 2026–27, with the Eastern Galilee cluster and the WELCOME initiative.
 
-> Until the cluster's regional GIS is ready, the app runs on real settlement names and locations from open data with **synthetic domain scores**, in the same shape the real GIS API will return.
+> Until the cluster's regional GIS is ready, the app will run on real settlement names and locations from open data with **synthetic domain scores**, in the same shape the real GIS API will return. (The data layer isn't built yet.)
 
 ## Team
 
@@ -82,19 +82,23 @@ Coming next, each in its own folder: `matching/` (the match engine and results),
 |--------|----------------|
 | Real data from the cluster's GIS, or a backend (Express/MongoDB or Supabase) | `services/` only |
 | New or changed questionnaire questions | `profile/` and `texts/` |
-| Add or rename a domain, change a colour | `domain/domains.ts` and `texts/he.ts` |
-| Arabic or English | a new file in `texts/` |
+| Add or rename a domain, change a colour | `domain/domains.ts` and `texts/he.ts` (also by hand: `public/favicon.svg` and the word "שמונה" in the home page heading) |
+| Arabic or English | a new file in `texts/`, plus a language switch that also sets `<html lang dir>` (not built yet) |
+| Questionnaire rules (default weight, "important" level, thresholds) | the constants in `domain/profile.ts` |
 | A new feature | a new folder and one route |
 
 ### The family profile store
 
-The questionnaire's answers are needed on several pages, so they live in one place: `ProfileProvider` (React Context + `useReducer`) wraps the whole app. Any component reads or changes them with `useProfile()`. Every change is an action handled in `profile/profileReducer.ts`. The answers are kept in `sessionStorage`: they survive a refresh, never leave the device, and disappear when the tab closes (anonymous by default, as the spec requires).
+The questionnaire's answers are needed on several pages, so they live in one place: `ProfileProvider` (React Context + `useReducer`) wraps the whole app. Any component reads or changes them with `useProfile()`. Every change is an action handled in `profile/profileReducer.ts`. The answers are kept in `sessionStorage`: they survive a refresh and never leave the device (anonymous by default, as the spec requires), and the "מחיקת התשובות" button deletes them. Saved answers are checked value by value when loaded (`parseProfile` in `domain/profile.ts`), so old or broken data can't break the app.
+
+The questionnaire's current step is in the URL (`/questionnaire?step=2`), so the phone's Back button, a refresh, and links all work step by step.
 
 ## Working together
 
-- Pull before you start: `git pull`.
-- Work on a branch per feature (`git switch -c questionnaire`), open a pull request, and have one teammate review it before merging.
-- Run `npm run build` before you push. It fails on type errors.
+- **Nobody commits to `main`.** Every change goes on its own branch, through a pull request that a teammate reviews and merges.
+- Start from an up-to-date `main`: `git switch main`, `git pull`, then `git switch -c feature/<name>` (or `fix/<name>`).
+- Run `npm run lint` and `npm run build` before you push. The build fails on type errors.
+- Push with `git push -u origin <branch>`, then open the pull request on GitHub.
 
 ## Standards
 

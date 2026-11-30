@@ -14,16 +14,25 @@ export type DomainId =
 
 export interface Domain {
   id: DomainId
-  color: string
+  color: string // the domain's colour, for dots, legends, charts and the map
+  controlColor: string // for sliders and checkboxes: at least 3:1 contrast on white, so low-vision users can see them
 }
 
-export const DOMAINS: Domain[] = [
-  { id: 'community', color: '#E8901C' },
-  { id: 'education', color: '#2563AB' },
-  { id: 'housing', color: '#B0303F' },
-  { id: 'nature', color: '#00937A' },
-  { id: 'employment', color: '#8B3F96' },
-  { id: 'health', color: '#2FA4D3' },
-  { id: 'transport', color: '#A88A22' },
-  { id: 'culture', color: '#D65A9C' },
-]
+// Record<DomainId, ...> makes TypeScript complain if a domain is missing here.
+// The order of this object is the order domains appear on screen.
+const DOMAIN_COLORS: Record<DomainId, Omit<Domain, 'id'>> = {
+  community: { color: '#E8901C', controlColor: '#B36A00' }, // #E8901C is only 2.5:1 on white
+  education: { color: '#2563AB', controlColor: '#2563AB' },
+  housing: { color: '#B0303F', controlColor: '#B0303F' },
+  nature: { color: '#00937A', controlColor: '#00937A' },
+  employment: { color: '#8B3F96', controlColor: '#8B3F96' },
+  health: { color: '#2FA4D3', controlColor: '#1D7FA8' }, // #2FA4D3 is only 2.85:1 on white
+  transport: { color: '#A88A22', controlColor: '#A88A22' },
+  culture: { color: '#D65A9C', controlColor: '#D65A9C' },
+}
+
+// The list every screen maps over, built from the object above so it always has every domain
+export const DOMAINS: Domain[] = (Object.keys(DOMAIN_COLORS) as DomainId[]).map((id) => ({
+  id,
+  ...DOMAIN_COLORS[id],
+}))

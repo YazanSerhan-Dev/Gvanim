@@ -46,7 +46,12 @@ export const he = {
   settlementTypes,
   housingTypes,
 
+  layout: {
+    skipToContent: 'דלג לתוכן הראשי',
+  },
+
   nav: {
+    label: 'ניווט ראשי',
     questionnaire: 'השאלון',
     match: 'מפת התאמה',
     compare: 'השוואה',
@@ -56,6 +61,7 @@ export const he = {
   footer: {
     project: 'פרויקט בקורס טכנולוגיות אינטרנט מתקדמות, בראודה | בשיתוף אשכול גליל מזרחי ומיזם WELCOME',
     dataNote: 'הנתונים באתר הם להמחשה בלבד ואינם נתונים בפועל של הרשויות.',
+    navLabel: 'ממשקים לרשויות ולצוות',
     pro: 'ממשק מקצועי',
     admin: 'ניהול נתונים',
   },
@@ -90,13 +96,16 @@ export const he = {
       subtitle: 'בתחומים שסימנתם כחשובים אפשר לקבוע ציון מינימלי. יישוב מתחת לסף לא יוצע לכם, ותראו למה.',
       toggle: 'סף חובה',
       minScore: (score: number) => `ציון מינימלי: ${score}`,
+      sliderLabel: (domainName: string) => `ציון מינימלי: ${domainName}`,
       noneImportant: 'לא סימנתם אף תחום כחשוב. אפשר לחזור לשלב הקודם, או להמשיך בלי ספי חובה.',
     },
     back: 'הקודם',
     next: 'המשך',
     finish: 'הראו לי את הצבע שלנו',
     chooseTrackFirst: 'בחרו מי אתם כדי להמשיך.',
-    privacyNote: 'בלי הרשמה. התשובות נשמרות רק בדפדפן שלכם, ונמחקות כשסוגרים את הלשונית.',
+    privacyNote: 'בלי הרשמה. התשובות נשמרות רק בדפדפן הזה ולא נשלחות לשום מקום. אפשר למחוק אותן בכל רגע.',
+    clearAnswers: 'מחיקת התשובות',
+    clearConfirm: 'למחוק את כל התשובות ולהתחיל מחדש?',
   },
 
   placeholder: {

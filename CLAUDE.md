@@ -9,6 +9,7 @@ Colour-coded residence-matching web app for the Eastern Galilee cluster and the 
 ## Hard rules
 
 - **Commits and pull requests have Yazan as the only author.** Never add a `Co-Authored-By` trailer or any other AI attribution to commit messages or PR descriptions.
+- **Never commit to `main`.** Every change goes on its own branch (`feature/...` or `fix/...`), is pushed, and gets a pull request that a teammate reviews and merges. The GitHub CLI isn't signed in, so give Yazan the link `https://github.com/YazanSerhan-Dev/Gvanim/compare/main...<branch>?expand=1` and a PR description to paste.
 - **AI disclosure is still required by the course.** After any work Claude does here, add a row to `AI_USAGE.md` (date, tool, what it helped with) and write "TODO: fill in what we read and checked ourselves" in the last column. Never fill in that column.
 - The team must be able to explain every line to the lecturer. Write simple, standard code at the course's level. When you use something new, explain it in a sentence or two.
 - Ask before adding a new library. The spec already names React-Leaflet or MapLibre, Turf.js, GeoJSON, Recharts or D3, data.gov.il or OpenStreetMap, and MongoDB or Firebase.
@@ -46,6 +47,9 @@ The project will change a lot (real GIS data, a backend, questionnaire changes, 
 | `services/` | The only code that loads or saves data | Pages and components never fetch or touch storage directly |
 
 - The family's answers live in one store: read and change them with `useProfile()`. Changes go only through the actions in `profile/profileReducer.ts`.
+- Saved or received data is never trusted as-is: it goes through a parse function in `domain/` (like `parseProfile`) that keeps only valid values.
+- The questionnaire's numbers (default weight, "important" level, thresholds) are named constants in `domain/profile.ts`, never typed inside components.
+- `Layout` moves focus to each page's `h1` and scrolls to the top on every page change, so every page needs exactly one `h1`.
 - Lists that drive the UI (domains, tracks, filter types) are data in `domain/`. Screens are built by mapping over them, so adding an item never needs a component change.
 
 ## Saving tokens

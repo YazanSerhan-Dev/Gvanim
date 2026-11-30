@@ -9,7 +9,7 @@ export default function Footer() {
           <p>{texts.footer.project}</p>
           <p className="mt-1">{texts.footer.dataNote}</p>
         </div>
-        <nav className="flex gap-4">
+        <nav aria-label={texts.footer.navLabel} className="flex gap-4">
           <Link to="/pro" className="hover:text-blue-800">
             {texts.footer.pro}
           </Link>

@@ -5,7 +5,7 @@ export type TrackId = 'family' | 'professional' | 'educator' | 'returning'
 
 export const TRACKS: TrackId[] = ['family', 'professional', 'educator', 'returning']
 
-// Type guard: lets TypeScript treat a string from the URL as a TrackId after this check passes
-export function isTrackId(value: string | null): value is TrackId {
+// Type guard: lets TypeScript treat a value from the URL or from storage as a TrackId after this check passes
+export function isTrackId(value: unknown): value is TrackId {
   return TRACKS.includes(value as TrackId)
 }

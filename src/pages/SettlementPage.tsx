@@ -8,7 +8,7 @@ export default function SettlementPage() {
 
   return (
     <PagePlaceholder title={texts.pages.settlement.title} description={texts.pages.settlement.description}>
-      <p className="mt-4 text-sm text-slate-500">
+      <p className="mt-4 text-sm text-slate-600">
         {texts.pages.settlement.idLabel} {id}
       </p>
     </PagePlaceholder>
