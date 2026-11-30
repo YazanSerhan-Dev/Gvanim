@@ -95,10 +95,11 @@ The questionnaire's current step is in the URL (`/questionnaire?step=2`), so the
 
 ## Working together
 
-- **Nobody commits to `main`.** Every change goes on its own branch, through a pull request that a teammate reviews and merges.
-- Start from an up-to-date `main`: `git switch main`, `git pull`, then `git switch -c feature/<name>` (or `fix/<name>`).
+- **Nobody commits to `main`.** Each member works on their own branch, named after them (Yazan's is `YazanSerhan`).
+- First time: `git switch main`, `git pull`, `git switch -c <YourName>`, `git push -u origin <YourName>`. After that, just `git switch <YourName>`.
+- To get your teammates' merged work: `git switch <YourName>`, then `git merge main`.
 - Run `npm run lint` and `npm run build` before you push. The build fails on type errors.
-- Push with `git push -u origin <branch>`, then open the pull request on GitHub.
+- When your work is ready, open a pull request from your branch into `main`.
 
 ## Standards
 
