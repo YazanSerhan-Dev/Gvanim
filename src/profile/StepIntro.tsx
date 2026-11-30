@@ -2,7 +2,7 @@ import ChoiceChip from '../components/ChoiceChip'
 import { HOUSING_TYPES, SETTLEMENT_TYPES, TRAVEL_TIME_OPTIONS } from '../domain/filters'
 import { TRACKS } from '../domain/tracks'
 import { texts } from '../texts'
-import { useProfile } from './ProfileContext'
+import { useProfile } from '../store/ProfileContext'
 
 // Questionnaire step 1: who you are (pick one), and the hard filters
 export default function StepIntro() {

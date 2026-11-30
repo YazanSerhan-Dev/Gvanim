@@ -6,7 +6,7 @@ import { texts } from '../texts'
 import AnswersSummary from './AnswersSummary'
 import ColorFingerprint from './ColorFingerprint'
 import DomainShares from './DomainShares'
-import { useProfile } from './ProfileContext'
+import { useProfile } from '../store/ProfileContext'
 
 const t = texts.familyColor
 

@@ -54,7 +54,8 @@ interface SavedProfile {
   filters?: { settlementTypes?: unknown; housingTypes?: unknown; maxTravelMinutes?: unknown }
 }
 
-function isScore(value: unknown): value is number {
+// A valid weight or domain score: a number from 0 to 100
+export function isScore(value: unknown): value is number {
   return typeof value === 'number' && value >= 0 && value <= MAX_SCORE
 }
 

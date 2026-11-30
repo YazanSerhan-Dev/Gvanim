@@ -1,5 +1,6 @@
 import type { DomainId } from '../domain/domains'
 import type { HousingType, SettlementType } from '../domain/filters'
+import type { CouncilType } from '../domain/settlements'
 import type { TrackId } from '../domain/tracks'
 
 // All the Hebrew text in the interface, in one place.
@@ -36,6 +37,12 @@ const tracks: Record<TrackId, { name: string; description: string }> = {
   returning: { name: 'תושבים חוזרים', description: 'חוזרים לגור בגליל המזרחי' },
 }
 
+const councilTypes: Record<CouncilType, string> = {
+  city: 'עירייה',
+  localCouncil: 'מועצה מקומית',
+  regionalCouncil: 'מועצה אזורית',
+}
+
 const settlementTypes: Record<SettlementType, string> = {
   city: 'עיר',
   localCouncil: 'מועצה מקומית',
@@ -53,9 +60,11 @@ const housingTypes: Record<HousingType, string> = {
 export const he = {
   appName: 'גוונים',
   appTitle: 'גוונים – מצפן המגורים של הגליל המזרחי',
+  locale: 'he-IL', // for formatting dates and sorting names
   domains,
   domainPhrases,
   tracks,
+  councilTypes,
   settlementTypes,
   housingTypes,
 
@@ -150,16 +159,48 @@ export const he = {
     requestSupport: 'רוצים ליווי אישי במעבר? בקשת ליווי מ-WELCOME',
   },
 
+  dataNotice: {
+    synthetic: 'נתוני הדגמה',
+    syntheticExplanation: 'שמות היישובים אמיתיים, אבל הציונים בתחומים סינתטיים ואינם משקפים את המצב בפועל.',
+    source: 'מקור',
+    updated: 'עודכן',
+  },
+
+  loading: {
+    settlements: 'טוענים את נתוני היישובים…',
+    error: 'לא הצלחנו לטעון את נתוני היישובים. בדקו את החיבור לאינטרנט ונסו שוב.',
+    retry: 'לנסות שוב',
+  },
+
+  match: {
+    title: 'היישובים שמתאימים לכם',
+    intro: 'הדירוג הזה אישי: הוא מחושב רק לפי מה שחשוב לכם. אין יישוב טוב ויישוב רע, יש התאמה.',
+    notStartedTitle: 'עוד אין לנו מה להתאים',
+    notStarted: 'ענו קודם על השאלון הקצר, ונראה לכם אילו יישובים מתאימים בדיוק לכם.',
+    startQuestionnaire: 'למילוי השאלון',
+    matchesTitle: (count: number) => (count === 1 ? 'יישוב אחד מתאים לכם' : `${count} יישובים מתאימים לכם`),
+    noMatches: 'אף יישוב לא עבר את המסננים וספי החובה שבחרתם. נסו להוריד סף חובה או לבחור יותר סוגי יישובים.',
+    editAnswers: 'שינוי התשובות',
+    score: 'התאמה',
+    rank: (rank: number) => `מקום ${rank}`,
+    reasonsLabel: 'למה כאן',
+    details: (name: string) => `פרטים על ${name}`,
+    detailsShort: 'פרטים',
+    travelNotApplied: 'שימו לב: זמן הנסיעה לעבודה עוד לא נכלל בחישוב, כי עדיין לא שאלנו איפה אתם עובדים.',
+    filteredTitle: (count: number) =>
+      count === 1 ? 'יישוב אחד לא עבר את הסינון' : `${count} יישובים לא עברו את הסינון`,
+    filteredIntro: 'היישובים האלה לא מוצגים בדירוג, וזו הסיבה:',
+    reasonSettlementType: (type: string) => `סוג היישוב (${type}) לא נמצא בין הסוגים שבחרתם`,
+    reasonHousingType: 'אין בו את סוג הדיור שבחרתם',
+    reasonThreshold: (domainName: string, actual: number, required: number) =>
+      `${domainName}: ${actual}, מתחת לסף החובה שלכם (${required})`,
+  },
+
   placeholder: {
     inProgress: 'בבנייה',
   },
 
   pages: {
-    match: {
-      title: 'מפת ההתאמה שלכם',
-      description:
-        'מפת משושים של האשכול הצבועה לפי ציון ההתאמה, ברמות תא, יישוב ומועצה, לצד רשימה מדורגת של היישובים. יישובים שסוננו מוצגים בנפרד עם סיבת הסינון.',
-    },
     settlement: {
       title: 'למה כאן?',
       description:

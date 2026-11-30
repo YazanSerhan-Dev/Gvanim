@@ -6,7 +6,7 @@ Guiding principle: **match, not rank**. There is no good or bad settlement, only
 
 Team B10 project for Advanced Web Technologies (61776), Braude, winter 2026–27, with the Eastern Galilee cluster and the WELCOME initiative.
 
-> Until the cluster's regional GIS is ready, the app will run on real settlement names and locations from open data with **synthetic domain scores**, in the same shape the real GIS API will return. (The data layer isn't built yet.)
+> **Demo data.** Until the cluster's regional GIS is ready, the app runs on a demo dataset: 21 real settlements in 10 authorities of the Eastern Galilee, with **synthetic domain scores**. It's labelled on every screen that shows it. The data has the same shape the real GIS API will return. Which authorities belong to the cluster, and the real scores, must come from the cluster.
 
 ## Team
 
@@ -29,6 +29,7 @@ npm run dev   # dev server; open the URL it prints
 | `npm run dev` | Dev server with instant reload |
 | `npm run build` | Type-checks with TypeScript, then builds into `dist/` |
 | `npm run lint` | Lints with oxlint |
+| `npm test` | Runs the automated tests (Vitest): the match engine, weights, data and profile checks |
 | `npm run preview` | Serves the built `dist/` |
 
 ## Stack
@@ -39,6 +40,7 @@ npm run dev   # dev server; open the URL it prints
 | [Vite](https://vite.dev) | Dev server and production build |
 | [React Router](https://reactrouter.com) | Pages by URL without reloads |
 | [Tailwind CSS](https://tailwindcss.com) | Styling with utility classes, mobile first |
+| [Vitest](https://vitest.dev) | Automated tests, so the match engine is provably correct |
 
 Planned, as named in the project spec: React-Leaflet (map), Turf.js (hexagon grid, GeoJSON), Recharts (fingerprint and radar charts), an open-data API (data.gov.il), and a cloud database.
 
@@ -49,7 +51,7 @@ Planned, as named in the project spec: React-Leaflet (map), Turf.js (hexagon gri
 | `/` | `HomePage` | Choose a track (family / professional / educator / returning) |
 | `/questionnaire` | `QuestionnairePage` | "The family's colour" questionnaire, domain sliders, must-have thresholds (built: steps 1–3) |
 | `/result` | `FamilyColorPage` | The family's colour fingerprint (built: arcs, leading domains, shares, answers summary) |
-| `/match` | `MatchPage` | Match map + ranked list |
+| `/match` | `MatchPage` | Match map + ranked list (built: ranked list and filtered-out list with reasons; the map is next) |
 | `/settlements/:id` | `SettlementPage` | "Why here" |
 | `/compare` | `ComparePage` | Radar comparison with up to 3 settlements |
 | `/welcome` | `WelcomeRequestPage` | Request WELCOME support (explicit consent) |
@@ -66,23 +68,29 @@ src/
   App.tsx               the route table, wrapped in the family profile store
   index.css             Tailwind and the font
   pages/                one short file per route; the only place that combines features
-  profile/              Interface 1, "the family's colour": the questionnaire, the family profile store,
-                        and the result page (colour fingerprint, domain shares, answers summary)
-  components/           shared UI: Layout, Header, Footer, Logo, ChoiceChip, PagePlaceholder, usePageTitle
+  profile/              Interface 1, "the family's colour": the questionnaire and the result page
+                        (colour fingerprint, domain shares, answers summary)
+  matching/             the match engine (engine.ts, pure calculations + tests) and the results list
+  store/                app-wide state: the family profile (Context + useReducer), used by every feature
+  components/           shared UI: Layout, Header, Footer, Logo, ChoiceChip, DomainChip, DataNotice,
+                        DataLoadStatus, PagePlaceholder, usePageTitle
   assets/fonts/         the Rubik font (Hebrew, Latin, Arabic), served from this site
-  domain/               the data model: domains and colours, tracks, filter types, the FamilyProfile type,
-                        and weight calculations shared with the future match engine (weights.ts)
-  texts/                all interface text (he.ts). A new language is one new file
-  services/             the only code that loads or saves data (today: the profile in sessionStorage)
+  domain/               the data model and its rules: domains, tracks, filters, the family profile,
+                        settlements (types + validation) and weight calculations
+  texts/                all interface text (he.ts)
+  services/             the only code that loads or saves data: the profile (sessionStorage) and the
+                        settlement data (settlementService.ts + the useSettlementData hook)
+public/data/            the demo settlement data (settlements.json)
 ```
 
-Coming next, each in its own folder: `matching/` (the match engine and results), `map/` (Interface 2, the hexagon map), `welcome/` (the support request).
+Coming next, each in its own folder: `map/` (Interface 2, the hexagon map), `welcome/` (the support request).
 
 ### Where each future change lands
 
 | Change | Files to touch |
 |--------|----------------|
-| Real data from the cluster's GIS, or a backend (Express/MongoDB or Supabase) | `services/` only |
+| Real data from the cluster's GIS, or a backend (Express/MongoDB or Supabase) | `services/settlementService.ts` only (same `SettlementData` shape) |
+| The match formula or a filter | `matching/engine.ts`, and its tests in `matching/engine.test.ts` |
 | New or changed questionnaire questions | `profile/` and `texts/` |
 | Add or rename a domain, change a colour | `domain/domains.ts` and `texts/he.ts` (also by hand: `public/favicon.svg` and the word "שמונה" in the home page heading) |
 | Arabic or English | a new file in `texts/`, plus a language switch that also sets `<html lang dir>` (not built yet) |
@@ -91,7 +99,7 @@ Coming next, each in its own folder: `matching/` (the match engine and results),
 
 ### The family profile store
 
-The questionnaire's answers are needed on several pages, so they live in one place: `ProfileProvider` (React Context + `useReducer`) wraps the whole app. Any component reads or changes them with `useProfile()`. Every change is an action handled in `profile/profileReducer.ts`. The answers are kept in `sessionStorage`: they survive a refresh and never leave the device (anonymous by default, as the spec requires), and the "מחיקת התשובות" button deletes them. Saved answers are checked value by value when loaded (`parseProfile` in `domain/profile.ts`), so old or broken data can't break the app.
+The questionnaire's answers are needed on several pages, so they live in one place: `ProfileProvider` (React Context + `useReducer`) wraps the whole app. Any component reads or changes them with `useProfile()`. Every change is an action handled in `store/profileReducer.ts`. The answers are kept in `sessionStorage`: they survive a refresh and never leave the device (anonymous by default, as the spec requires), and the "מחיקת התשובות" button deletes them. Saved answers are checked value by value when loaded (`parseProfile` in `domain/profile.ts`), so old or broken data can't break the app.
 
 ### The family's colour
 
@@ -99,12 +107,38 @@ Each domain's **share** is its weight divided by the sum of all weights (`weight
 
 The questionnaire's current step is in the URL (`/questionnaire?step=2`), so the phone's Back button, a refresh, and links all work step by step.
 
+### The match engine
+
+`matching/engine.ts` follows the spec's three steps, for one family and one settlement:
+
+1. **Filter.** The settlement is filtered out, with a reason, if its type isn't one the family chose, if it offers none of the housing types the family wants, or if its score in a domain is below the family's must-have threshold for that domain. A score exactly at the threshold passes.
+2. **Score.** `score = Σ (share × settlement's domain score)`, where each share is the domain's weight ÷ the sum of all weights. That's the spec's `Σ(weight × score) ÷ Σ(weights)`, a number from 0 to 100. If every weight is 0, every domain counts equally.
+3. **Explain.** Each domain's contribution is `share × score`. The three biggest are the "why here" reasons. A domain with no weight is never a reason.
+
+Settlements that pass are ranked by score (equal scores by name). The ranking is always personal: there's no overall table of settlements (principle "match, not ranking").
+
+Not applied yet: the maximum travel time to work, because the questionnaire doesn't ask where the family works. The results page says so.
+
+The tests (`matching/engine.test.ts`) include the worked example from the cluster's working paper: family A scores settlement A 67.1 and B 70.3, and C (64.1) is filtered out because its education score 62 is below the family's threshold of 65.
+
+### Data
+
+`public/data/settlements.json` holds:
+
+| Part | Shape |
+|------|-------|
+| `layer` | `source`, `updatedAt` (ISO date), `synthetic` (true for demo data). Shown on screen by `DataNotice` |
+| `councils` | `id`, `name`, `type` (`city`, `localCouncil` or `regionalCouncil`) |
+| `settlements` | `id`, `name`, `councilId`, `type` (city, local council, community settlement, moshav, kibbutz), `housingTypes` on offer, and `scores`: one 0–100 score per domain |
+
+Data is never trusted as it arrives: `parseSettlementData` (`domain/settlements.ts`) refuses data without a source and date, and leaves out any council or settlement with a missing or invalid field. A test checks that the demo file has no invalid records. To switch to real data, change only `services/settlementService.ts` so it fetches from the API, keeping the same shape.
+
 ## Working together
 
 - **Nobody commits to `main`.** Each member works on their own branch, named after them (Yazan's is `YazanSerhan`).
 - First time: `git switch main`, `git pull`, `git switch -c <YourName>`, `git push -u origin <YourName>`. After that, just `git switch <YourName>`.
 - To get your teammates' merged work: `git switch <YourName>`, then `git merge main`.
-- Run `npm run lint` and `npm run build` before you push. The build fails on type errors.
+- Run `npm run lint`, `npm test` and `npm run build` before you push. The build fails on type errors.
 - When your work is ready, open a pull request from your branch into `main`.
 
 ## Standards
@@ -112,7 +146,7 @@ The questionnaire's current step is in the URL (`/questionnaire?step=2`), so the
 Gvanim is built to be a real public website:
 
 - **Accessibility:** Israeli standard IS 5568 (WCAG 2.0 AA): keyboard and screen-reader support, real form controls, a unique title per page, visible focus.
-- **Privacy:** anonymous by default, and no requests to third-party servers. The questionnaire's answers stay in the browser's `sessionStorage` and are deleted when the tab closes. The font is served from this site.
+- **Privacy:** anonymous by default, and no requests to third-party servers. The questionnaire's answers stay in the browser's `sessionStorage`, and the "מחיקת התשובות" button deletes them. The font is served from this site.
 - **Honest data:** demo data is always labelled, and every data layer shows its source and update date.
 
 ## Credits

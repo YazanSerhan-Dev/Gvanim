@@ -31,6 +31,11 @@ const DOMAIN_COLORS: Record<DomainId, Omit<Domain, 'id'>> = {
   culture: { color: '#D65A9C', controlColor: '#D65A9C' },
 }
 
+// One domain's colours, when you only have its id (for example from a match result)
+export function domainById(id: DomainId): Domain {
+  return { id, ...DOMAIN_COLORS[id] }
+}
+
 // The list every screen maps over, built from the object above so it always has every domain
 export const DOMAINS: Domain[] = (Object.keys(DOMAIN_COLORS) as DomainId[]).map((id) => ({
   id,

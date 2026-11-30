@@ -10,7 +10,7 @@ import ProDashboardPage from './pages/ProDashboardPage'
 import QuestionnairePage from './pages/QuestionnairePage'
 import SettlementPage from './pages/SettlementPage'
 import WelcomeRequestPage from './pages/WelcomeRequestPage'
-import ProfileProvider from './profile/ProfileProvider'
+import ProfileProvider from './store/ProfileProvider'
 
 export default function App() {
   return (

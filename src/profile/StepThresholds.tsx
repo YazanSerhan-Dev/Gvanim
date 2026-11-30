@@ -1,7 +1,7 @@
 import { DOMAINS } from '../domain/domains'
 import { DEFAULT_THRESHOLD, IMPORTANT_WEIGHT, MAX_SCORE, MIN_THRESHOLD } from '../domain/profile'
 import { texts } from '../texts'
-import { useProfile } from './ProfileContext'
+import { useProfile } from '../store/ProfileContext'
 
 // Questionnaire step 3: a must-have minimum score for the domains the family marked as important.
 // A domain that already has a threshold is always shown too, even if its importance was lowered later,

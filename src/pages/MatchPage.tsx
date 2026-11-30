@@ -1,6 +1,5 @@
-import PagePlaceholder from '../components/PagePlaceholder'
-import { texts } from '../texts'
+import MatchResults from '../matching/MatchResults'
 
 export default function MatchPage() {
-  return <PagePlaceholder title={texts.pages.match.title} description={texts.pages.match.description} />
+  return <MatchResults />
 }
