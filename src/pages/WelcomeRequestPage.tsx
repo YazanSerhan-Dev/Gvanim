@@ -1,6 +1,5 @@
-import PagePlaceholder from '../components/PagePlaceholder'
-import { texts } from '../texts'
+import WelcomeRequest from '../welcome/WelcomeRequest'
 
 export default function WelcomeRequestPage() {
-  return <PagePlaceholder title={texts.pages.welcome.title} description={texts.pages.welcome.description} />
+  return <WelcomeRequest />
 }

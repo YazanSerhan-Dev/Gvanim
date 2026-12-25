@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import DataLoadStatus from '../components/DataLoadStatus'
 import DataNotice from '../components/DataNotice'
 import { usePageTitle } from '../components/usePageTitle'
 import type { FamilyProfile } from '../domain/profile'
 import type { Council, SettlementData } from '../domain/settlements'
+import { MAX_COMPARE, toggleCompareId } from '../domain/compare'
 import { allWeightsEqual } from '../domain/weights'
 import { useSettlementData } from '../services/useSettlementData'
 import { useProfile } from '../store/ProfileContext'
@@ -59,6 +61,9 @@ function BalancedNotice({ matches, councilsById }: { matches: MatchResult[]; cou
 
 // The ranked list for this family, then the filtered-out settlements with their reasons
 function Results({ profile, data }: { profile: FamilyProfile; data: SettlementData }) {
+  // The settlements the family marked for comparison. They go to the comparison page in its URL.
+  const [compareIds, setCompareIds] = useState<string[]>([])
+
   // Every record was invalid or the source is empty: say so, instead of blaming the family's filters
   if (data.settlements.length === 0) {
     return <p className="rounded-xl bg-slate-100 p-6 text-center text-slate-700">{texts.loading.noData}</p>
@@ -82,6 +87,7 @@ function Results({ profile, data }: { profile: FamilyProfile; data: SettlementDa
           ) : (
             <>
               <p className="mt-1 text-sm text-slate-600">{t.reasonsHelp}</p>
+              <p className="mt-1 text-sm text-slate-600">{t.compareHelp(MAX_COMPARE)}</p>
               <ol className="mt-4 space-y-3">
                 {matches.map((result, index) => (
                   <MatchCard
@@ -89,9 +95,20 @@ function Results({ profile, data }: { profile: FamilyProfile; data: SettlementDa
                     result={result}
                     rank={index + 1}
                     council={councilsById.get(result.settlement.councilId)}
+                    compareChecked={compareIds.includes(result.settlement.id)}
+                    compareDisabled={compareIds.length >= MAX_COMPARE && !compareIds.includes(result.settlement.id)}
+                    onToggleCompare={() => setCompareIds((ids) => toggleCompareId(ids, result.settlement.id))}
                   />
                 ))}
               </ol>
+              {compareIds.length > 0 && (
+                <Link
+                  to={`/compare?ids=${compareIds.join(',')}`}
+                  className="mt-4 inline-block rounded-xl bg-blue-700 px-6 py-3 font-bold text-white hover:bg-blue-800"
+                >
+                  {t.compareLink(compareIds.length, MAX_COMPARE)}
+                </Link>
+              )}
             </>
           )}
         </div>
