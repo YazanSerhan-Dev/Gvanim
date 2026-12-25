@@ -9,10 +9,13 @@ interface MatchCardProps {
   result: MatchResult
   rank: number
   council: Council | undefined
+  compareChecked: boolean
+  compareDisabled: boolean // the comparison is full and this settlement isn't in it
+  onToggleCompare: () => void
 }
 
 // One settlement in the ranked list: its match score and why it's a match, with the numbers behind it
-export default function MatchCard({ result, rank, council }: MatchCardProps) {
+export default function MatchCard({ result, rank, council, compareChecked, compareDisabled, onToggleCompare }: MatchCardProps) {
   const t = texts.match
   const { settlement } = result
   const strengths = whyHere(result)
@@ -60,13 +63,26 @@ export default function MatchCard({ result, rank, council }: MatchCardProps) {
         )}
       </div>
 
-      <Link
-        to={`/settlements/${settlement.id}`}
-        aria-label={t.details(settlement.name)}
-        className="mt-3 inline-block text-sm text-blue-800 underline hover:text-blue-950"
-      >
-        {t.detailsShort}
-      </Link>
+      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <Link
+          to={`/settlements/${settlement.id}`}
+          aria-label={t.details(settlement.name)}
+          className="text-sm text-blue-800 underline hover:text-blue-950"
+        >
+          {t.detailsShort}
+        </Link>
+        <label className="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            className="size-4 accent-blue-700"
+            checked={compareChecked}
+            disabled={compareDisabled}
+            onChange={onToggleCompare}
+            aria-label={t.compareToggleLabel(settlement.name)}
+          />
+          {t.compareToggle}
+        </label>
+      </div>
     </li>
   )
 }

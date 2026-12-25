@@ -1,6 +1,5 @@
-import PagePlaceholder from '../components/PagePlaceholder'
-import { texts } from '../texts'
+import CompareProfiles from '../compare/CompareProfiles'
 
 export default function ComparePage() {
-  return <PagePlaceholder title={texts.pages.compare.title} description={texts.pages.compare.description} />
+  return <CompareProfiles />
 }

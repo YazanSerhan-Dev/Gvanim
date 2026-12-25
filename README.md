@@ -54,8 +54,8 @@ Planned, as named in the project spec: React-Leaflet (map), Turf.js (hexagon gri
 | `/result` | `FamilyColorPage` | The family's colour fingerprint (built: arcs, leading domains, shares, answers summary) |
 | `/match` | `MatchPage` | Match map + ranked list (built: ranked list with "why here", filtered-out list with reasons; no map yet) |
 | `/settlements/:id` | `SettlementPage` | "Why here" (built: match score, filter warnings, above-average strengths, score breakdown table, "not found" state) |
-| `/compare` | `ComparePage` | Radar comparison with up to 3 settlements |
-| `/welcome` | `WelcomeRequestPage` | Request WELCOME support (explicit consent) |
+| `/compare` | `ComparePage` | Radar comparison with up to 3 settlements (built: SVG radar chart of the family's preference shape and the chosen settlements, score table, choice kept in the URL `?ids=`; mark settlements from the match list) |
+| `/welcome` | `WelcomeRequestPage` | Request WELCOME support (built: form with validation, shows exactly what would be sent, explicit consent; the prototype sends nothing yet: `services/welcomeService.ts`) |
 | `/pro` | `ProDashboardPage` | Professional interface and demand dashboard (login) |
 | `/admin` | `AdminPage` | Data management (login) |
 
@@ -88,7 +88,7 @@ docs/                   course documents: B10_Win27.docx (the HW1 Word file, a d
                         complete) and use-case-diagram.png
 ```
 
-Coming next, each in its own folder: `map/` (Interface 2, the hexagon map), `welcome/` (the support request).
+Coming next, in its own folder: `map/` (Interface 2, the hexagon map). Built: `compare/` (radar comparison) and `welcome/` (the support request).
 
 ### Where each future change lands
 
