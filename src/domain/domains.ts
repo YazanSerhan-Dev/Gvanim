@@ -15,7 +15,9 @@ export type DomainId =
 export interface Domain {
   id: DomainId
   color: string // the domain's colour, for dots, legends, charts and the map
-  controlColor: string // at least 3:1 contrast on white: for sliders, checkboxes and large coloured text
+  // For sliders, checkboxes and large coloured text. At least 3:1 contrast on the slider's light grey track (#EFEFEF):
+  // below that, the browser draws the empty part of the slider dark.
+  controlColor: string
 }
 
 // Record<DomainId, ...> makes TypeScript complain if a domain is missing here.
@@ -27,7 +29,7 @@ const DOMAIN_COLORS: Record<DomainId, Omit<Domain, 'id'>> = {
   nature: { color: '#00937A', controlColor: '#00937A' },
   employment: { color: '#8B3F96', controlColor: '#8B3F96' },
   health: { color: '#2FA4D3', controlColor: '#1D7FA8' }, // #2FA4D3 is only 2.85:1 on white
-  transport: { color: '#A88A22', controlColor: '#A88A22' },
+  transport: { color: '#A88A22', controlColor: '#9C7F1E' }, // #A88A22 is only 2.9:1 on the slider's track
   culture: { color: '#D65A9C', controlColor: '#D65A9C' },
 }
 
