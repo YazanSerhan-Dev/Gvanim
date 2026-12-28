@@ -11,7 +11,7 @@ Colour-coded residence-matching web app for the Eastern Galilee cluster and the 
 
 - **Commits and pull requests have Yazan as the only author.** Never add a `Co-Authored-By` trailer or any other AI attribution to commit messages or PR descriptions.
 - **Never commit to `main`.** Each team member works on their own branch. **All of Yazan's work goes on the branch `YazanSerhan`**: switch to it (and pull) before the first edit. Work reaches `main` through a pull request that a teammate reviews and merges (as the README says); Claude merges `YazanSerhan` into `main` only when Yazan asks.
-- **AI disclosure is still required by the course.** After any work Claude does here, add a row to `AI_USAGE.md` (date, tool, what it helped with) and write "TODO: fill in what we read and checked ourselves" in the last column. Never fill in that column.
+- **AI disclosure is still required by the course.** It's in section 3 of `docs/B10_Win27.docx`. There is no log file in the repo: don't create one.
 - The team must be able to explain every line to the lecturer. Write simple, standard code at the course's level. When you use something new, explain it in a sentence or two.
 - Ask before adding a new library. The spec already names React-Leaflet or MapLibre, Turf.js, GeoJSON, Recharts or D3, data.gov.il or OpenStreetMap, and MongoDB or Firebase.
 - No secrets in git: `.env*` is ignored. Describe needed variables in `.env.example`.

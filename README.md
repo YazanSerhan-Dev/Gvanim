@@ -164,4 +164,4 @@ Gvanim is built to be a real public website:
 
 ## AI usage
 
-The course allows AI tools with disclosure. Every use is logged in [AI_USAGE.md](AI_USAGE.md).
+The course allows AI tools with disclosure. Section 3 of [B10_Win27.docx](docs/B10_Win27.docx) says how we used them.
